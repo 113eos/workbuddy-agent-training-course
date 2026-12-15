@@ -1792,7 +1792,6 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
   var closeBody=closePage.node.querySelector('.flip-page-content');
   if(closeBody)closeBody.innerHTML='<h3>知识库基础搭建小结</h3><p>本段介绍了知识库文件夹、Obsidian、目录与运行规则，以及工作画像、总览和索引的起步结构。</p><p>接下来进入“工作台”：把项目素材、任务清单和统计数据放进项目文件夹中的本地页面。</p>';
  }
- // Pages after P75 now flow into the replacement Skill unit. Do not drop the course pages here.
  var healthPage=pages.find(function(x){return x.node.id==='kb-health-check'||/第\s*15\s*步：运行一次知识库健康检查/.test(x.title+' '+(x.node.innerText||x.node.textContent||''));});if(healthPage)healthPage.node.id='kb-health-check';
  var note=document.createElement('div');note.className='flipbook-note';note.innerHTML='<b>翻页说明：</b>每个主题单独成页；内容较长时按步骤或表格行拆成同一主题下的续页，页码为阅读顺序；课程地图和三级目录在顶部菜单。';main.replaceChildren(note,book);
  var current=0,counter=document.getElementById('flip-count'),fill=document.getElementById('flip-progress-fill'),prev=document.getElementById('flip-prev'),next=document.getElementById('flip-next');
