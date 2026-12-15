@@ -1787,10 +1787,10 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
   function tuckSmall(child){var last=pages.length>sectionPageStart?pages[pages.length-1]:null;if(last){var target=last.node.querySelector('.flip-page-content');if(target&&len(target)+len(child)<=900){target.appendChild(child);return;}}pending.push(child);}
   function emitKnowledgeWorkflow(card){
    var preface=[],phase=null,phaseNodes=[],current=null,firstPart=true;
-   function flush(){if(!current)return;var part=shell(card,false);current.nodes.forEach(function(n){part.appendChild(n);});emitUnit(current.title,[part],firstPart?'kb-workflow':null);firstPart=false;current=null;}
+   function flush(){if(!current)return;var part=shell(card,false);current.nodes.forEach(function(n){part.appendChild(n);});emitUnit(current.title,[part],firstPart?'kb-workflow':(current.alias||null));firstPart=false;current=null;}
    Array.prototype.slice.call(card.childNodes).forEach(function(node){
     if(node.nodeType===1&&node.tagName==='H4'){flush();phase=node;phaseNodes=[node.cloneNode(true)];return;}
-    if(node.nodeType===1&&node.tagName==='H5'){flush();var ns=preface.splice(0);if(phaseNodes.length)ns=ns.concat(phaseNodes.splice(0));else if(phase)ns.push(phase.cloneNode(true));ns.push(node);current={title:(phase?phase.textContent.trim()+'｜':'')+node.textContent.trim(),nodes:ns};return;}
+    if(node.nodeType===1&&node.tagName==='H5'){flush();var ns=preface.splice(0),alias=node.id||null;if(alias)node.removeAttribute('id');if(phaseNodes.length){ns=ns.concat(phaseNodes.splice(0));if(phase&&phase.id){alias=phase.id;ns.forEach(function(x){if(x.nodeType===1&&x.id===alias)x.removeAttribute('id');});}}else if(phase){var phaseCopy=phase.cloneNode(true);if(phaseCopy.id)phaseCopy.removeAttribute('id');ns.push(phaseCopy);}ns.push(node);current={title:(phase?phase.textContent.trim()+'｜':'')+node.textContent.trim(),nodes:ns,alias:alias};return;}
     if(current){current.nodes.push(node);return;}
     if(phase){phaseNodes.push(node);return;}
     preface.push(node);
