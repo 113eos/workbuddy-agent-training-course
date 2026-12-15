@@ -1872,6 +1872,8 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
  var footer=main.querySelector('footer.foot');if(footer)emitTopic('课程资料','课件版本与适用说明',[footer]);
   // Remove only pages whose content area has no text, image, SVG, media, table or rule.
   pages=pages.filter(function(x){var body=x.node.querySelector('.flip-page-content');if(!body)return false;var text=(body.innerText||body.textContent||'').replace(/\s+/g,'').trim();var visual=body.querySelector('img,svg,canvas,video,iframe,table,hr');if(text||visual)return true;x.node.remove();return false;});
+ // Remove the requested original reader pages 76–91 after empty-page filtering, before renumbering.
+ pages.splice(75,16).forEach(function(x){x.node.remove();});
  var healthPage=pages.find(function(x){return x.node.id==='kb-health-check'||/第\s*15\s*步：运行一次知识库健康检查/.test(x.title+' '+(x.node.innerText||x.node.textContent||''));});if(healthPage)healthPage.node.id='kb-health-check';
  var note=document.createElement('div');note.className='flipbook-note';note.innerHTML='<b>翻页说明：</b>每个主题单独成页；内容较长时按步骤或表格行拆成同一主题下的续页，页码为阅读顺序；课程地图和三级目录在顶部菜单。';main.replaceChildren(note,book);
  var current=0,counter=document.getElementById('flip-count'),fill=document.getElementById('flip-progress-fill'),prev=document.getElementById('flip-prev'),next=document.getElementById('flip-next');
