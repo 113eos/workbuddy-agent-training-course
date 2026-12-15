@@ -71,9 +71,9 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
     <a href="#wb-management"><span class="toc-num">2.7</span><span>WorkBuddy 功能管理</span></a>
     <a href="#cases"><span class="toc-num">2.8</span><span>官方实践与课堂案例</span></a>
    </div>
-   <div class="toc-group"><h3>二级｜Day2：Skill、工作台与外部工具</h3>
-    <a href="#day2"><span class="toc-num">3.1</span><span>Skill 查找与创建</span></a>
-    <a href="#workbench"><span class="toc-num">3.2</span><span>HTML + CSV 漫剧项目工作台</span></a>
+   <div class="toc-group"><h3>二级｜Day2：工作台、Skill 与外部工具</h3>
+    <a href="#workbench"><span class="toc-num">3.1</span><span>HTML + CSV 漫剧项目工作台</span></a>
+    <a href="#day2"><span class="toc-num">3.2</span><span>Skill 查找与创建（09 单元补充）</span></a>
     <a href="#connect"><span class="toc-num">3.3</span><span>API / MCP / CLI 与小云雀连接调用</span></a>
     <a href="#clipflow"><span class="toc-num">3.4</span><span>个人漫剧片段工作流与质检</span></a>
    </div>
@@ -105,10 +105,10 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
  <div class="scroll"><table><thead><tr><th>课堂</th><th>学习内容</th><th>实操方法</th><th>学生产出</th></tr></thead><tbody>
   <tr><th>第 1 天上午</th><td>Agent、模型、任务、工具、专家、Skill、MCP、连接器等基础概念；WorkBuddy 面板、新建任务、工作区、分组和权限；按 Obsidian 原课件顺序启动知识库。</td><td>定位主要面板入口；新建个人练习任务、选择工作目录；先建本地知识库文件夹、用 Obsidian 打开、创建目录和运行规则，再进入第 5 步建立工作画像、总览与索引。</td><td>概念配对记录；WorkBuddy 入口清单；个人任务与目录；知识库基础目录、运行规则和经本人确认的工作画像初稿。</td></tr>
   <tr><th>第 1 天下午</th><td>继续完成知识库单元：资料收录、项目分流、编译 Skill、首轮编译、来源回查和日常维护；再学习飞书资料接入、专家团协作、项目汇报 PPT，以及 WorkBuddy 功能管理。</td><td>用课堂副本完成资料收录、编译和回查；只读读取一份获准的飞书资料；先确认专家团大纲，再制作 PPT 初稿；逐项练习 Skill、资料库、助理和定时任务的管理。</td><td>知识库初版、索引、来源摘要和日志；飞书读取记录；专家团大纲与协作记录；PPT V1 与核验清单；WorkBuddy 功能管理记录。</td></tr>
-  <tr><th>第 2 天上午</th><td>现成 Skill 管理、自制 Skill 设计与测试；HTML + CSV 项目工作台。</td><td>盘点已安装 Skill；选一个边界清楚的分镜检查任务创建 Skill；用字段完整/缺项样本测试并修订；建立 CSV 字段与 HTML 页面并验证筛选。</td><td>Skill 盘点记录；自制 Skill、测试和修订证据；HTML + CSV 工作台初版。</td></tr>
+  <tr><th>第 2 天上午</th><td>HTML + CSV 项目工作台；Skill 查找、安装与试用；创建自己的 Skill，并通过素材复刻对白风格。</td><td>先建立 CSV 字段与 HTML 页面并验证筛选；再查找和试用现成 Skill；没有合适的时，按对白素材案例创建 Skill，经过多轮测试与修订。</td><td>HTML + CSV 工作台初版；Skill 查找与试用记录；对白风格复刻 Skill 创建和测试记录。</td></tr>
   <tr><th>第 2 天下午</th><td>API、MCP、CLI 和 Connector 的区别；连接授权与安全；WorkBuddy 调用已接通的小云雀能力；生成结果检查、版本和归档。</td><td>对照实机确认已连接工具；从 WorkBuddy 任务提交一段小规模生成任务；检查状态、回收结果、记录一次问题并修订复跑。</td><td>调用证据；漫剧片段的输入、提示词、生成结果/状态、质检和归档记录。</td></tr>
  </tbody></table></div>
- <div class="callout"><b>阅读顺序：</b>先看基础概念与面板，再完整学习知识库单元，随后练习飞书连接、专家团与项目汇报；第二天学习 Skill、工作台和小云雀流程。顶部目录可直达每个主题、实操和资料。</div>
+ <div class="callout"><b>阅读顺序：</b>先看基础概念与面板，再完整学习知识库单元，随后练习飞书连接、专家团与项目汇报；第二天先完成 HTML + CSV 工作台，再查找和试用 Skill、创建 Skill 并多轮测试，最后学习 API / MCP / CLI 与小云雀流程。顶部目录可直达每个主题、实操和资料。</div>
 </section>
 
 <section class="section" id="prep">
@@ -1396,17 +1396,10 @@ lark-cli auth status</code></pre></div>
    <p class="tiny">来源：<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Seven" target="_blank" rel="noreferrer">WorkBuddy 官方实践七：零代码制作本地应用</a>；<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library/Lightweight-Publish" target="_blank" rel="noreferrer">轻量发布：HTML + CSV</a></p>
   </div>
  </div>
- <div class="case">
-  <div class="case-top"><h3><span class="pill">Skill 模块案例</span>通过对白素材复刻风格并创建 Skill</h3><span class="tiny">完整流程见第 09 单元</span></div>
-  <div class="case-body">
-   <p>对白风格复刻是“Skill 查找与创建”模块中的素材创建案例，包含素材清理、风格规则提炼、双模式 Skill 创建、原创性检查与测试修订。</p>
-   <p><a href="#dialogue-style-skill">进入对白风格复刻案例</a></p>
-  </div>
- </div>
- <div class="callout good"><b>案例类型说明：</b>本页保留 5 个案例入口：文件处理、公开的素材归档实测、镜头状态整理、轻量项目页面，以及对白风格复刻。对白风格复刻的完整教学内容统一放在第 09 单元。小云雀实际调用参数和结果在流程复跑后补充。</div>
+ <div class="callout good"><b>案例类型说明：</b>本页保留 4 个案例入口：文件处理、公开的素材归档实测、镜头状态整理、轻量项目页面。完整的 Skill 查找与创建单元及对白风格复刻案例，接在 HTML + CSV 工作台之后。小云雀实际调用参数和结果在流程复跑后补充。</div>
 </section>
 <section class="section" id="day2">
- <div class="section-head"><div><div class="eyebrow">09 · 第二天｜Skill 查找与创建</div><h2>Skill 查找与创建</h2></div><p>从明确需求开始：先查找和试用现成 Skill；没有合适的，再创建自己的 Skill，并用真实材料反复验证。</p></div>
+ <div class="section-head"><div><div class="eyebrow">09 · 第二天｜Skill 查找与创建（补充单元）</div><h2>Skill 查找与创建</h2></div><p>从明确需求开始：先查找和试用现成 Skill；没有合适的，再创建自己的 Skill，并用真实材料反复验证。</p></div>
  <div class="skill-module grid2">
   <article class="card skill-submodule">
    <h3>09.1 什么是 Skill，哪些需求适合整理成 Skill</h3>
@@ -1870,7 +1863,7 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
   mapLink.appendChild(mapImage);mapPage.appendChild(mapLink);addPage('WorkBuddy 概念关系图',[mapPage],'relationship-map');
  }
  addPage('封面｜WorkBuddy 智能体实训课',[hero]);
- ['prep','materials','concepts','panel','knowledge-base','project-application','wb-management','cases','day2','workbench','connect','clipflow','assignments','sources'].forEach(function(id){
+ ['prep','materials','concepts','panel','knowledge-base','project-application','wb-management','cases','workbench','day2','connect','clipflow','assignments','sources'].forEach(function(id){
    if(id==='panel'){
     var ps=main.querySelector('#panel'),ph=ps&&Array.prototype.find.call(ps.children,function(n){return n.classList&&n.classList.contains('section-head');}),pf=main.querySelector('#panel-image');
     if(ps&&pf){emitTopic('1.4｜面板、任务、目录与权限','操作界面图｜开篇总览',[ph,pf],'panel-reference');}
