@@ -1397,33 +1397,13 @@ lark-cli auth status</code></pre></div>
   </div>
  </div>
  <div class="case">
-  <div class="case-top"><h3><span class="pill official">WorkBuddy 官方创建方法改编</span>把重复的镜头检查做成自己的 Skill</h3><span class="tiny">官方实践八：创建自己的 Skills</span></div>
+  <div class="case-top"><h3><span class="pill">Skill 模块案例</span>通过对白素材复刻风格并创建 Skill</h3><span class="tiny">完整流程见第 09 单元</span></div>
   <div class="case-body">
-   <p>WorkBuddy 官方实践八演示了：把重复出现的工作习惯封装成 Skill；官方示例是“灵感记录”，通过描述能力、触发方式和保存结果来创建，完成后在“已安装”中确认，再用自然语言触发。本课把这个方法迁移到漫剧分镜连续性检查。分镜案例是课堂设计，不是 WorkBuddy 官方发布的漫剧实测。</p>
-   <div class="flow"><span>确定单一重复任务</span><i>→</i><span>定义触发、输入、输出</span><i>→</i><span>添加技能并创建</span><i>→</i><span>已安装中确认</span><i>→</i><span>完整/缺项样本测试</span><i>→</i><span>修订复测</span></div>
-   <h4>学生跟做｜从一份三镜样例开始</h4>
-   <ol class="steps">
-    <li>打开<a href="练习资料包/课堂素材/分镜连续性测试.csv" target="_blank">分镜连续性测试表</a>，再打开人物与场景设定；先读清材料，不让 Skill 自行补剧情。</li>
-    <li>把任务收窄为“检查已有分镜的连续性”，写出触发条件、输入范围、逐镜检查项、固定输出和不确定时的处理规则。</li>
-    <li>进入 WorkBuddy 左侧“专家·技能·连接器”→“技能”→“添加技能”→“创建技能”，在创建对话里说明上述要求；不要把 API Key、客户文件或真实未公开剧本放进 Skill。</li>
-    <li>创建结束后回到“已安装”确认 Skill 确实出现。若未出现，记录产品返回的状态/错误，不把“创建对话结束”当作已安装。</li>
-    <li>新建任务，选择这个 Skill，先用字段完整的样例测试；核对它是否引用镜号、人物/场景依据，并按固定格式输出。</li>
-    <li>再用缺少地点或角色设定的样例测试；正确结果应指出缺项并标待确认，不得把猜测补成剧情事实。</li>
-    <li>记录一处实际偏差，修改 Skill 的对应规则，再用相同样例复测并比较前后结果。</li>
-   </ol>
-   <div class="prompt"><span class="label">课堂可复制｜创建 Skill 的需求</span><button class="copy" type="button">复制</button>请帮我创建一个“漫剧分镜连续性检查”Skill。
-用途：检查已经写好的分镜，不负责从零创作。
-触发：我提供分镜表、镜头清单，或明确要求检查连续性时使用。
-输入：分镜表，以及可选的人物、场景、道具设定。先确认文件和版本；缺少资料时列出缺项。
-步骤：按镜号检查人物出入场、地点变化、动作因果、道具状态和时间顺序；每个问题引用镜号或原文证据；不确定时标“需人工确认”。
-输出：总体结论；问题表（镜号、问题、依据、影响、建议）；待确认信息。
-限制：不补造剧情事实，不覆盖原文件，不调用未授权的外部服务。
-请创建后告诉我 Skill 名称和当前状态，并提供一条测试方法；不要声称测试通过，除非已经在任务中实际运行并核对结果。</div>
-   <div class="outcome"><b>案例产出：</b>安装列表中可确认的自建 Skill；一份完整输入测试、一份缺项输入测试；一处修改和复测记录。依据：创建状态和测试输出可回看。</div>
-   <p class="tiny">官方来源：<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Eight" target="_blank" rel="noreferrer">WorkBuddy 官方实践八：自我进化—创建自己的 Skills（技能）</a>；界面入口以<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market" target="_blank" rel="noreferrer">官方技能说明</a>为准。</p>
+   <p>对白风格复刻是“Skill 查找与创建”模块中的素材创建案例，包含素材清理、风格规则提炼、双模式 Skill 创建、原创性检查与测试修订。</p>
+   <p><a href="#dialogue-style-skill">进入对白风格复刻案例</a></p>
   </div>
  </div>
-  <div class="callout good"><b>案例类型说明：</b>本页目前有 5 个案例卡：WorkBuddy 官方文件处理与 Skill 创建实践各 1 个；作者公开的真实用户实测 1 个；依据官方数据可视化和零代码应用实践改编的课堂案例 2 个。两项改编案例使用虚构数据，属于教学改编，不是实际剧组案例。小云雀的真实调用案例待课程现场复跑后补入名称、状态和结果证据。</div>
+ <div class="callout good"><b>案例类型说明：</b>本页保留 5 个案例入口：文件处理、公开的素材归档实测、镜头状态整理、轻量项目页面，以及对白风格复刻。对白风格复刻的完整教学内容统一放在第 09 单元。小云雀实际调用参数和结果在流程复跑后补充。</div>
 </section>
 <section class="section" id="day2">
  <div class="section-head"><div><div class="eyebrow">09 · 第二天｜Skill 实操</div><h2>Skill 查找与创建</h2></div><p>从任务需求出发，依次学习 Skill 的作用与结构、查找现成 Skill、创建自有 Skill；对白风格复刻是素材创建案例，小云雀流程是后续封装案例。</p></div>
