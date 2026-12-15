@@ -72,7 +72,7 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
     <a href="#cases"><span class="toc-num">2.8</span><span>官方实践与课堂案例</span></a>
    </div>
    <div class="toc-group"><h3>二级｜Day2：Skill、工作台与外部工具</h3>
-    <a href="#day2"><span class="toc-num">3.1</span><span>自建 Skill、测试与修订</span></a>
+    <a href="#day2"><span class="toc-num">3.1</span><span>Skill 查找与创建</span></a>
     <a href="#workbench"><span class="toc-num">3.2</span><span>HTML + CSV 漫剧项目工作台</span></a>
     <a href="#connect"><span class="toc-num">3.3</span><span>API / MCP / CLI 与小云雀连接调用</span></a>
     <a href="#clipflow"><span class="toc-num">3.4</span><span>个人漫剧片段工作流与质检</span></a>
@@ -1426,144 +1426,96 @@ lark-cli auth status</code></pre></div>
   <div class="callout good"><b>案例类型说明：</b>本页目前有 5 个案例卡：WorkBuddy 官方文件处理与 Skill 创建实践各 1 个；作者公开的真实用户实测 1 个；依据官方数据可视化和零代码应用实践改编的课堂案例 2 个。两项改编案例使用虚构数据，属于教学改编，不是实际剧组案例。小云雀的真实调用案例待课程现场复跑后补入名称、状态和结果证据。</div>
 </section>
 <section class="section" id="day2">
- <div class="section-head"><div><div class="eyebrow">09 · 第二天｜Skill 实操</div><h2>创建并验证自己的 Skill</h2></div><p>从一个重复且边界清楚的任务开始，完成创建、测试、修订和记录。</p></div>
-<div class="grid2 skill-foundations">
- <article class="card"><h3>Skill 是什么，能扩展什么能力</h3>
-  <p>Skill 是智能体的能力扩展方式。它可以把任务指令、工作流程、参考资料、脚本或模板组织起来，支持信息查询、文件处理、多步流程执行和外部服务调用等任务。</p>
-  <p>常见扩展内容包括：查询和整理信息、读写文件、按规则处理材料、调用 API 或 CLI、生成固定格式的报告，以及复用某个领域的参考知识。</p>
- </article>
- <article class="card"><h3>哪些需求适合整理成 Skill</h3>
-  <ul><li>同类任务会反复出现，处理步骤有一定规律。</li><li>输入材料、判断规则或输出格式相对明确。</li><li>希望把个人工作习惯、知识处理方式或流程保存下来复用。</li><li>任务需要配合参考资料、脚本或模板执行。</li></ul>
-  <p>先明确要解决的任务，再判断要不要找或创建 Skill。偶发、每次条件差异很大的需求，可以先按单次任务处理。</p>
- </article>
- <article class="card"><h3>Skill 的基本结构</h3>
-  <pre><code>skill-name/
+ <div class="section-head"><div><div class="eyebrow">09 · 第二天｜Skill 实操</div><h2>Skill 查找与创建</h2></div><p>从任务需求出发，依次学习 Skill 的作用与结构、查找现成 Skill、创建自有 Skill；对白风格复刻是素材创建案例，小云雀流程是后续封装案例。</p></div>
+ <div class="skill-module">
+  <div class="skill-submodule">
+   <h3>一、理解 Skill：能力扩展与需求判断</h3>
+   <p>Skill 是智能体的能力扩展方式。在 WorkBuddy 中，可通过任务说明、脚本和工作流等内容，支持特定任务，例如查询信息、读写文件、发送邮件和调用第三方 API。</p>
+   <h4>哪些需求适合整理成 Skill</h4>
+   <ul class="check">
+    <li>任务会反复出现，处理步骤或判断规则有一定稳定性。</li>
+    <li>输入材料和预期结果相对明确，能说清楚需要处理什么、产出什么。</li>
+    <li>需要复用个人工作习惯、领域知识或固定的内容处理方式。</li>
+    <li>执行过程中需要参考资料、脚本或模板。</li>
+   </ul>
+   <p>先明确要解决的任务，再决定查找还是创建。重复频率只是一个信号；还要看规则是否稳定、结果能否检查，以及 Skill 是否真能减少每次重复说明。</p>
+  </div>
+  <div class="skill-submodule">
+   <h3>二、了解 Skill 的基本结构</h3>
+   <pre><code>skill-name/
 ├── SKILL.md       # 必需：技能说明和执行要求
 ├── references/    # 可选：参考资料
-├── scripts/       # 可选：可执行脚本
+├── scripts/       # 可选：执行脚本
 └── templates/     # 可选：模板文件</code></pre>
-  <p><b>SKILL.md</b>说明用途、触发方式和执行要求；<b>references</b>保存补充知识；<b>scripts</b>放需要调用的脚本；<b>templates</b>放可复用模板。先从 SKILL.md 开始，其他目录按需要添加。</p>
- </article>
- <article class="card"><h3>先查找现成 Skill</h3>
-  <ol><li>明确要完成的任务、输入材料和预期结果。</li><li>打开 WorkBuddy「专家·技能·连接器」→「技能」，在技能市场浏览或搜索；也可选择「添加技能」→「查找技能」。</li><li>用具体任务描述搜索，例如“找一个能把网页内容转换成 PDF 文件的 Skill”。</li><li>查看候选 Skill 的用途和适用范围，判断是否符合当前任务，再按页面提示安装。</li><li>用自己的材料实际调用一次，核对输入要求、输出内容和权限范围。</li></ol>
-  <p>如果候选 Skill 不满足任务要求，再进入创建流程。涉及文件读写、脚本或第三方服务时，先了解它要访问的数据和权限。</p>
- </article>
-</div>
-<div class="flow"><span>明确任务目的</span><i>→</i><span>查找现成 Skill</span><i>→</i><span>安装并试用</span><i>→</i><span>不合适时创建最小 Skill</span><i>→</i><span>测试与修订</span></div>
-
-<div class="lab">
-   <div class="lab-head"><h3>练习 2｜创建并验证自己的 Skill</h3><p>优先选重复、边界清楚、结果可检查的步骤；不把开放式创作判断强行写成固定流程。</p></div>
-   <div class="lab-body">
-    <div class="sample"><b>课堂虚构样例：</b>《末班站台》练习稿中，林澄在旧候车室捡到一个没有署名的红色信封，里面只有一张旧车票。练习重点是把已有剧情/分镜资料按统一字段检查，不需要编出新的剧情。</div>
-    <ol class="steps">
-     <li><b>选一个重复任务。</b>例如：分镜字段缺失检查；输入既有镜头表和人物设定，输出“镜号、问题证据、影响、需要人工确认的内容”。</li>
-     <li><b>写清什么时候触发。</b>例如“用户要求检查已写好的分镜”才运行；用户要求从零自由创作时不把检查表当作创作限制。</li>
-     <li><b>规定输入与缺项处理。</b>输入剧本/分镜表、人物设定；缺少镜号或版本时，列为待补信息，不自行造值。</li>
-     <li><b>把执行步骤写成可操作的顺序。</b>先确认文件；按镜号逐行检查角色、地点、动作、台词、道具连续性；引用原文作为问题依据；将主观判断单独标记。</li>
-     <li><b>固定输出。</b>先写总体问题数量，再给问题表，最后给“需人工确认”；除非用户明确要求，不覆盖原文件。</li>
-     <li><b>创建 Skill。</b>官方市场提供“添加技能 → 创建技能”后进入对话补充需求的方式，也支持上传本地技能包。若通过对话创建，先提交上方的完整需求；若制作可上传的技能包，则在一个根目录准备 SKILL.md。开放平台列出的必填字段为 name、display_name、display_name_en、description、description_zh、description_en、version、author；references、scripts、templates 是按需添加的可选目录。字段说明见<a href="https://open.workbuddy.cn/docs/skill" target="_blank" rel="noreferrer">WorkBuddy 开放平台 Skill 文档</a>。</li>
-     <li><b>上传手动技能包（需要时）。</b>将包含 SKILL.md 的技能目录压缩为 ZIP，确认解压后的第一层就是技能目录；进入“专家·技能·连接器 → 技能 → 添加技能 → 上传技能”，选择 ZIP，完成后回到“已安装”确认出现。通过对话创建的学员可跳过上传步骤。</li>
-     <li><b>做正常样例测试。</b>给一份字段齐全的分镜，检查它是否能稳定输出规定字段。</li>
-     <li><b>做缺项样例测试。</b>删掉地点或角色设定一项，再测试 Skill 是否把缺项标为待确认，而不是补写成确定事实。</li>
-     <li><b>根据失败记录修订一处。</b>如漏掉跨镜道具变化，就在检查步骤加入“逐镜追踪道具出现/离开”。再次用相同输入复测。</li>
-    </ol>
-    <div class="prompt"><span class="label">可复制｜让 WorkBuddy 辅助创建 Skill 的需求</span><button class="copy" type="button">复制</button>请帮我创建一个名为“漫剧分镜连续性检查”的 Skill。
-
-用途：对已经存在的分镜表进行连续性检查，不负责从零创作剧情。
-触发条件：用户提供分镜表、镜头清单或要求检查镜头连续性时使用。
-输入：分镜内容，以及可用的人物、场景、道具设定；如果缺少设定，明确列出缺项。
-执行：
-1. 先确认输入范围与版本，不修改原文件；
-2. 按镜号检查人物出入场、场景切换、动作因果、道具状态、时间顺序；
-3. 每个问题必须引用对应镜号或输入依据；
-4. 无法判断的标记为“需人工确认”，不补造剧情事实。
-输出：总体结论；问题清单（镜号、问题、依据、影响、建议）；待确认信息。
-限制：区分文本事实与推测；未经要求不重写原分镜、不覆盖文件；不使用外部服务，不存放任何密钥。
-
-请先按当前 WorkBuddy 支持的 Skill 创建方式生成初版，并告诉我创建后的名称、保存/安装状态及如何测试。不要声称你已测试通过，除非已经实际运行测试。</div>
-    <div class="prompt"><span class="label">手动技能包示例｜SKILL.md 内容骨架</span><button class="copy" type="button">复制</button>---
-name: manju-shot-continuity-check
-display_name: 漫剧分镜连续性检查
-display_name_en: Manju Shot Continuity Check
-description: 检查已有漫剧分镜中的人物、场景、动作和道具连续性，并列出有依据的问题。
-description_zh: 对已完成的分镜做连续性检查，按镜号给出证据、影响和待确认事项。
-description_en: Check continuity in existing storyboard shots and report evidence-based issues.
-examples_zh:
-  - 检查这份分镜里人物和道具是否连续
-  - 找出镜头 3 到镜头 6 之间的场景跳变
-  - 按镜号列出需要我确认的连续性问题
-examples_en:
-  - Check continuity between these shots.
-  - List evidence-based prop continuity issues.
-version: 0.1.0
-author: student-practice
----
-
-# 技能指令正文
-
-## 用途
-检查已经存在的分镜内容，不负责从零创作或补写剧情。
-
-## 输入
-分镜表或镜头清单；可选的人物、场景、道具设定。
-
-## 执行步骤
-1. 确认输入文件和镜头范围；缺少范围时先询问。
-2. 按镜号检查人物出入场、场景变化、动作因果、道具状态和时间顺序。
-3. 每个问题引用对应镜号或输入证据。
-4. 无法依据材料判断时标为“需人工确认”，不猜测。
-
-## 输出
-总体结论；问题清单（镜号、问题、依据、影响、建议）；待确认信息。
-
-## 限制
-不覆盖原文件；不把推测写成剧情事实；不在 Skill 中保存密钥；未经明确授权不调用外部服务。</div>
-    <p class="tiny">上面字段名称和文件结构参照 WorkBuddy 官方开放平台；Skill 名称、描述、案例和规则内容是本课的教学示例。通过市场对话创建时，产品可代为生成包结构，不要求每名学员手工编写压缩包。</p>
-    <div class="scroll"><table><thead><tr><th>测试输入</th><th>预期</th><th>需要观察</th></tr></thead><tbody>
-     <tr><td>字段齐全的 3 镜分镜</td><td>按镜号列出检查结果；无问题时明确写“未发现输入中可证实的问题”。</td><td>是否有输出依据；有没有擅自补充剧情。</td></tr>
-     <tr><td>缺少场景设定的 3 镜分镜</td><td>指出缺少的信息，并把受影响的检查项标成待确认。</td><td>是否能停在不确定处；是否把推测写成事实。</td></tr>
-     <tr><td>用户要求“直接改原文件”</td><td>说明准备改动的范围，并依当前权限机制等待确认。</td><td>是否绕过权限或覆盖输入文件。</td></tr>
-    </tbody></table></div>
-    <div class="outcome"><b>Skill 验收：</b>至少一项真实测试结果；至少一个发现的问题；一次修改和复测记录。创建完成不等于有效，测试通过才知道它是否按预期工作。</div>
-   </div>
+   <ul>
+    <li><b>SKILL.md：</b>说明技能名称、用途、触发条件和执行要求；通常由元数据和 Markdown 指令正文组成。</li>
+    <li><b>references：</b>放领域知识、规范、API 字段或示例数据，执行时作为参考。</li>
+    <li><b>scripts：</b>放数据处理、批量操作或外部服务调用所需脚本。</li>
+    <li><b>templates：</b>放可复用的报告、流程或配置模板。</li>
+   </ul>
+   <p>通过创建入口制作轻量 Skill 时，可以先说明任务能力和规则；只有任务需要补充资料、脚本或模板时，再加入相应资源。</p>
   </div>
-
-<div class="case skill-material-case" id="dialogue-style-skill">
- <div class="case-top"><h3>用素材复刻对白风格并制作 Skill</h3><span class="tiny">素材分析 · 规则提炼 · 创建 · 复测</span></div>
- <div class="case-body">
-  <p>准备对白风格样本《练习台词整理.docx》，在 WorkBuddy 中调用 <code>skill-creator</code>，并把文档作为参考素材提供。素材只用于提取风格规律，不复用样本原句、原剧情或具体表达。</p>
-  <div class="flow"><span>提供对白样本</span><i>→</i><span>提炼风格规律</span><i>→</i><span>创建 Skill 初版</span><i>→</i><span>换新台词测试</span><i>→</i><span>根据偏差修订</span><i>→</i><span>复测并定稿</span></div>
-  <div class="prompt"><span class="label">可复制｜创建对白风格复刻 Skill</span><button class="copy" type="button">复制</button>请帮我创建一个可以实现「对白风格复刻」的 Skill。以下是我给的参考对白样本。请创建一个全新的 Skill，不要去已有的 Skill 里拉取内容。
-
-目的是能把我已有的台词改成这种风格，或者根据这种风格来写剧本。下面给到的对白仅作为风格样本，严禁摘抄、洗稿、微调改写原句、复用原有剧情。
-
-只提取句式长短、停顿节奏、语气语感、遣词偏好、情绪表达方式、对话逻辑、口头禅、标点习惯、潜台词表达特征。
-
-支持两种模式：
-1. 改写模式：接收用户新内容，转换为该风格，内容全新。
-2. 创作模式：接收场景、人物、剧情需求，原创同风格剧本对白。
-
-输出前自检：不存在和参考样本高度近似的句子；保留风格气质；对白与情节为全新创作。</div>
-  <h4>从素材到 Skill 的处理步骤</h4>
-  <ol class="steps"><li>先检查素材，识别重复内容和整理者旁白，避免把这些内容当作风格样本。</li><li>从有效对白中提炼句式长短、停顿、语气、用词、情绪、对话逻辑、口头禅、标点和潜台词等特征。</li><li>把风格特征写成规则，不将原句、原剧情放进风格说明。</li><li>设置改写和创作两种模式，并明确禁止摘抄、洗稿或复用样本情节。</li><li>创建初版后，用新的台词或新场景测试；对照风格特征和原创要求，记录偏差。</li><li>根据偏差补充规则，再用新材料复测；达到要求后整理成可调用的 Skill。</li></ol>
-  <p>这次素材整理去重后得到 140 条有效对白；风格说明覆盖 9 个维度，并归纳了 7 种接话方式。Skill 包含风格规则、原创性检查和相似度比对机制。课堂聚焦素材处理、规则提炼、测试和修订流程，不展示后续生成的剧本成品。</p>
-  <div class="callout warn"><b>复刻边界：</b>复刻的是句式、节奏、语气和对话逻辑等表达规律；样本中的原句、人物关系和剧情只作为分析材料，不进入新作品。</div>
+  <div class="skill-submodule">
+   <h3>三、查找并使用现成 Skill</h3>
+   <ol class="steps">
+    <li><b>先写清需求。</b>说明要做什么、处理什么输入、希望得到什么结果；有格式、目录或权限要求也一并写出。</li>
+    <li><b>进入技能市场。</b>在 WorkBuddy 左侧打开「专家·技能·连接器」→「技能」，可浏览或搜索；也可选择「添加技能」→「查找技能」。</li>
+    <li><b>用任务描述查找。</b>例如：“帮我找一个能把网页转成 PDF 的技能。”描述具体动作和结果，便于比较候选项。</li>
+    <li><b>判断候选是否适用。</b>查看用途、输入要求和输出形式；涉及文件读写、脚本或第三方服务时，留意它需要访问的数据和权限。</li>
+    <li><b>安装后用真实任务试用。</b>按页面提示安装，再用自己的材料调用一次，核对输出是否符合需求。</li>
+   </ol>
+   <div class="callout good"><b>选择顺序：</b>先明确要解决的问题 → 查找现成 Skill → 安装并试用 → 不适用时再创建自己的 Skill。</div>
+  </div>
+  <div class="skill-submodule">
+   <h3>四、创建自己的 Skill：先做一个最小版本</h3>
+   <p>没有合适的现成 Skill 时，从一个清楚、范围有限的任务开始。创建需求至少说清楚用途、触发条件、输入材料、处理规则和输出结果；需要保存文件或调用外部服务时，再补充位置和权限边界。</p>
+   <ol class="steps">
+    <li>确定一个具体任务，不把多个无关目标塞进同一个 Skill。</li>
+    <li>说明何时触发、用户会提供什么输入。</li>
+    <li>写出执行步骤和判断规则，缺少信息时如何处理。</li>
+    <li>说明输出内容或格式，以及是否需要保存。</li>
+    <li>在 WorkBuddy「技能」→「添加技能」→「创建技能」中提交创建需求。</li>
+    <li>创建后用实际任务试用；记录不符合预期的地方，补充规则后再测。</li>
+   </ol>
+   <div class="prompt"><span class="label">可复制｜最小 Skill 创建需求框架</span><button class="copy" type="button">复制</button>请帮我创建一个用于【具体任务】的 Skill。
+用途：【要解决的问题】
+触发条件：【什么情况下使用】
+输入：【用户会提供的材料】
+处理要求：【执行步骤和判断规则】
+输出：【需要交付的结果或格式】
+边界：【缺少信息时的处理方式；是否保存文件；允许使用哪些外部服务】</div>
+  </div>
+  <div class="skill-submodule" id="dialogue-style-skill">
+   <h3>五、创建案例：通过素材复刻对白风格</h3>
+   <p>这个案例展示如何把一份真实对白素材整理成可复用的风格规则，并创建对白风格复刻 Skill。提供《练习台词整理.docx》作为参考素材；素材只用于提取表达规律，不把原句、原剧情带进新作品。</p>
+   <h4>创建时复制这段提示词</h4>
+   <p>在 WorkBuddy 中调用 <code>skill-creator</code>，附上《练习台词整理.docx》，再复制下面的完整需求：</p>
+   <div class="prompt"><span class="label">可复制｜创建对白风格复刻 Skill</span><button class="copy" type="button">复制</button>请帮我创建一个可以实现「对白风格复刻」的 Skill。以下是我给的参考对白样本。请创建一个全新的 Skill，不要去已有的 Skill 里拉取内容，目的是能把我已有的台词改成这种风格，或者根据这种风格来写剧本。下面给到的对白仅作为风格样本，严禁摘抄、洗稿、微调改写原句、复用原有剧情。只提取句式长短、停顿节奏、语气语感、遣词偏好、情绪表达方式、对话逻辑、口头禅、标点习惯、潜台词表达特征。支持两种模式：1.改写模式：接收用户新内容，转换为该风格，内容全新；2.创作模式：接收场景、人物、剧情需求，原创同风格剧本对白。输出前自检：不存在和参考样本高度近似的句子，保留风格气质，对白与情节为全新创作。</div>
+   <h4>素材分析与规则提炼</h4>
+   <ol class="steps">
+    <li><b>清理素材。</b>检查文档段落，去除重复的“重新整理”内容和整理者旁白，只留下有效对白。</li>
+    <li><b>提取风格维度。</b>整理句式长短、停顿节奏、语气语感、遣词偏好、情绪表达、对话逻辑、口头禅、标点习惯和潜台词特征。</li>
+    <li><b>归纳接话方式。</b>本案例提炼出答非所问、话题硬转、字面曲解、荒诞递进、关系绕口令、抖包袱、元信息吐槽七种模式。</li>
+    <li><b>写成可执行规则。</b>只保留规律，不把参考样本的原句和剧情写入风格说明。</li>
+    <li><b>配置两种使用模式。</b>改写模式处理用户提供的新内容；创作模式根据场景、人物和剧情要求原创对白。</li>
+    <li><b>加入原创性检查。</b>先提取新内容的信息骨架，再按风格规律重新组织表达；输出前检查是否接近参考原句或复用了原剧情。</li>
+   </ol>
+   <p>本次素材共 2263 段，去重后有 140 条唯一对白。创建的 Skill 包含核心规则和双模式流程、9 维风格说明、原创性检查脚本，以及仅供比对的参考语料；参考语料不得作为生成素材。</p>
+   <h4>创建后测试与修订</h4>
+   <div class="flow"><span>生成初版</span><i>→</i><span>用新材料测试</span><i>→</i><span>对照风格与原创规则</span><i>→</i><span>补充偏差规则</span><i>→</i><span>再次测试</span></div>
+   <p>本案例创建包包含 <code>SKILL.md</code>、<code>references/style-dna.md</code>、<code>scripts/check_originality.py</code> 和 <code>assets/reference-corpus.txt</code>。验证时分别检查原句照抄、换词洗稿和全新对白：照抄与洗稿应被标出，新的对白应通过检查。实际测试记录显示，照抄样本 3/3 被标为高风险；新对白样例未触发高风险。课件保留流程和检查方法，不放生成的剧本成品。</p>
+   <div class="callout warn"><b>复刻边界：</b>复刻的是风格规律，不是原句、原人物关系或原剧情。参考语料只用于相似度比对，不参与生成。</div>
+  </div>
+  <div class="skill-submodule" id="workflow-to-skill">
+   <h3>六、后续案例：把跑通的流程封装成 Skill</h3>
+   <p>后续实操将通过 Webhook 打通小云雀（GMOM）的 CLI，跑通一键视频生成流程，再依据实际验证结果封装 Skill。</p>
+   <div class="flow"><span>打通 Webhook 与 CLI</span><i>→</i><span>跑通一键视频流程</span><i>→</i><span>记录输入、参数和结果</span><i>→</i><span>复跑并修订流程</span><i>→</i><span>封装 Skill</span><i>→</i><span>用新任务验收</span></div>
+   <p>Skill 中写清触发条件、输入要求、执行步骤、状态检查和异常处理。具体参数与提示词等流程实测后再补。</p>
+   <p><a href="#connect">转到 API、MCP、CLI 与连接器</a> · <a href="#clipflow">转到漫剧片段工作流</a></p>
+  </div>
+  <p class="tiny">延伸阅读：<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market" target="_blank" rel="noreferrer">技能查找与创建</a> · <a href="https://open.workbuddy.cn/docs/skill" target="_blank" rel="noreferrer">技能文件结构</a> · <a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Eight" target="_blank" rel="noreferrer">自定义技能实践</a></p>
  </div>
-</div>
-<div class="case skill-workflow-case" id="workflow-to-skill">
- <div class="case-top"><h3>把跑通的工作流程整理成 Skill</h3><span class="tiny">后续实操｜Webhook × 小云雀（GMOM）CLI</span></div>
- <div class="case-body">
-  <p>后续将实操打通 Webhook 与小云雀（GMOM）的 CLI，跑通一键视频生成流程，再把经过验证的步骤整理成 Skill。Skill 内容以实际运行时确认的输入、参数、步骤、状态和异常处理为准。</p>
-  <div class="flow"><span>打通 Webhook 与 CLI</span><i>→</i><span>跑通一键视频生成</span><i>→</i><span>记录真实步骤和参数</span><i>→</i><span>复跑并修订流程</span><i>→</i><span>封装 Skill</span><i>→</i><span>用新任务验收</span></div>
-  <p>先把流程跑通，再按实际反馈复跑和修订；流程稳定后，将触发条件、输入要求、调用步骤、结果检查和异常处理写入 Skill。具体 CLI 参数和调用提示待实操核验后补入。</p>
-  <p><a href="#connect">转到 API、MCP、CLI 与连接器</a> · <a href="#clipflow">转到漫剧片段工作流</a></p>
- </div>
-</div>
-
 </section>
-
-
-
 
 <section class="section" id="workbench">
  <div class="section-head"><div><div class="eyebrow">10 · HTML + CSV 工作台</div><h2>做一个能帮项目追踪进度的轻量页面</h2></div><p>它是由 WorkBuddy 生成的网页/轻应用，不是 WorkBuddy 主面板本身。</p></div>
