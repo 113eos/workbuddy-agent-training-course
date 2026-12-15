@@ -57,10 +57,13 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
      <a href="#kb-obsidian"><span class="toc-num">2.3.3</span><span>本地建库与 Obsidian</span></a>
      <a href="#kb-profile"><span class="toc-num">2.3.4</span><span>工作画像、总览与索引</span></a>
      <a href="#kb-intake"><span class="toc-num">2.3.5</span><span>资料收录与项目分流</span></a>
-     <a href="#kb-first-compile"><span class="toc-num">2.3.6</span><span>首次编译、来源回查与归档</span></a>
-     <a href="#kb-daily-use"><span class="toc-num">2.3.7</span><span>日常使用、进阶应用与最终验收</span></a>
-     <a href="#kb-health-check"><span class="toc-num">2.3.8</span><span>知识库健康检查：14 项清单与逐项修复</span></a>
-     <a href="#kb-periodic-maintenance"><span class="toc-num">2.3.9</span><span>周期维护：体检、索引更新与提醒</span></a>
+     <a href="#kb-metadata-template"><span class="toc-num">2.3.6</span><span>第 7 步：创建原始资料元数据模板</span></a>
+     <a href="#kb-first-compile"><span class="toc-num">2.3.7</span><span>首次编译、来源回查与归档</span></a>
+     <a href="#kb-first-digest"><span class="toc-num">2.3.8</span><span>第 12 步：第一次说“消化一下”</span></a>
+     <a href="#kb-backflow"><span class="toc-num">2.3.9</span><span>第 14 步：成果回流到知识库</span></a>
+     <a href="#kb-daily-use"><span class="toc-num">2.3.10</span><span>日常使用、进阶应用与最终验收</span></a>
+     <a href="#kb-health-check"><span class="toc-num">2.3.11</span><span>知识库健康检查：14 项清单与逐项修复</span></a>
+     <a href="#kb-periodic-maintenance"><span class="toc-num">2.3.12</span><span>周期维护：体检、索引更新与提醒</span></a>
     </div>
     <a href="#feishu"><span class="toc-num">2.4</span><span>飞书连接器与资料读取</span></a>
     <a href="#expert-report"><span class="toc-num">2.5</span><span>专家与专家团协作</span></a>
@@ -1788,7 +1791,24 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
   function tuckSmall(child){var last=pages.length>sectionPageStart?pages[pages.length-1]:null;if(last){var target=last.node.querySelector('.flip-page-content');if(target&&len(target)+len(child)<=900){target.appendChild(child);return;}}pending.push(child);}
   function emitKnowledgeWorkflow(card){
    var preface=[],phase=null,phaseNodes=[],current=null,firstPart=true;
-   function flush(){if(!current)return;var part=shell(card,false);current.nodes.forEach(function(n){part.appendChild(n);});emitUnit(current.title,[part],firstPart?(card.id||'kb-workflow'):(current.alias||null));firstPart=false;current=null;}
+   function flush(){
+    if(!current)return;
+    var part=shell(card,false);
+    current.nodes.forEach(function(n){part.appendChild(n);});
+    var missingStep=[
+     {heading:'第 7 步：创建原始资料元数据模板',id:'kb-metadata-template'},
+     {heading:'第 12 步：第一次说“消化一下”',id:'kb-first-digest'},
+     {heading:'第 14 步：把有价值的成果回流到知识库',id:'kb-backflow'}
+    ].find(function(x){return current.title.indexOf(x.heading)>=0;});
+    var backup=missingStep?part.cloneNode(true):null;
+    emitUnit(current.title,[part],firstPart?(card.id||'kb-workflow'):(current.alias||null));
+    if(missingStep){
+     var rendered=pages.find(function(x){return (x.node.textContent||'').indexOf(missingStep.heading)>=0;});
+     if(rendered){if(!rendered.node.id)rendered.node.id=missingStep.id;}
+     else addPage(mod+'｜'+current.title,[backup],missingStep.id);
+    }
+    firstPart=false;current=null;
+   }
    Array.prototype.slice.call(card.childNodes).forEach(function(node){
     if(node.nodeType===1&&node.tagName==='H4'){flush();phase=node;phaseNodes=[node.cloneNode(true)];return;}
     if(node.nodeType===1&&node.tagName==='H5'){flush();var ns=preface.splice(0),alias=node.id||null;if(alias)node.removeAttribute('id');if(phaseNodes.length){ns=ns.concat(phaseNodes.splice(0));if(phase&&phase.id){alias=phase.id;ns.forEach(function(x){if(x.nodeType===1&&x.id===alias)x.removeAttribute('id');});}}else if(phase){var phaseCopy=phase.cloneNode(true);if(phaseCopy.id)phaseCopy.removeAttribute('id');ns.push(phaseCopy);}ns.push(node);current={title:(phase?phase.textContent.trim()+'｜':'')+node.textContent.trim(),nodes:ns,alias:alias};return;}
