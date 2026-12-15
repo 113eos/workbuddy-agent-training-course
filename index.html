@@ -74,8 +74,7 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
    <div class="toc-group"><h3>二级｜Day2：工作台、Skill 与外部工具</h3>
     <a href="#workbench"><span class="toc-num">3.1</span><span>HTML + CSV 漫剧项目工作台</span></a>
     <a href="#day2"><span class="toc-num">3.2</span><span>Skill 查找与创建（09 单元补充）</span></a>
-    <a href="#connect"><span class="toc-num">3.3</span><span>API / MCP / CLI 与小云雀连接调用</span></a>
-    <a href="#clipflow"><span class="toc-num">3.4</span><span>个人漫剧片段工作流与质检</span></a>
+    <a href="#clipflow"><span class="toc-num">3.3</span><span>个人漫剧片段工作流与质检</span></a>
    </div>
    <div class="toc-group"><h3>二级｜作业、项目成果与资料</h3>
     <a href="#assignments"><span class="toc-num">4.1</span><span>第一天、第二天个人作业</span></a>
@@ -106,9 +105,9 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
   <tr><th>第 1 天上午</th><td>Agent、模型、任务、工具、专家、Skill、MCP、连接器等基础概念；WorkBuddy 面板、新建任务、工作区、分组和权限；按 Obsidian 原课件顺序启动知识库。</td><td>定位主要面板入口；新建个人练习任务、选择工作目录；先建本地知识库文件夹、用 Obsidian 打开、创建目录和运行规则，再进入第 5 步建立工作画像、总览与索引。</td><td>概念配对记录；WorkBuddy 入口清单；个人任务与目录；知识库基础目录、运行规则和经本人确认的工作画像初稿。</td></tr>
   <tr><th>第 1 天下午</th><td>继续完成知识库单元：资料收录、项目分流、编译 Skill、首轮编译、来源回查和日常维护；再学习飞书资料接入、专家团协作、项目汇报 PPT，以及 WorkBuddy 功能管理。</td><td>用课堂副本完成资料收录、编译和回查；只读读取一份获准的飞书资料；先确认专家团大纲，再制作 PPT 初稿；逐项练习 Skill、资料库、助理和定时任务的管理。</td><td>知识库初版、索引、来源摘要和日志；飞书读取记录；专家团大纲与协作记录；PPT V1 与核验清单；WorkBuddy 功能管理记录。</td></tr>
   <tr><th>第 2 天上午</th><td>HTML + CSV 项目工作台；Skill 查找、安装与试用；创建自己的 Skill，并通过素材复刻对白风格。</td><td>先建立 CSV 字段与 HTML 页面并验证筛选；再查找和试用现成 Skill；没有合适的时，按对白素材案例创建 Skill，经过多轮测试与修订。</td><td>HTML + CSV 工作台初版；Skill 查找与试用记录；对白风格复刻 Skill 创建和测试记录。</td></tr>
-  <tr><th>第 2 天下午</th><td>API、MCP、CLI 和 Connector 的区别；连接授权与安全；WorkBuddy 调用已接通的小云雀能力；生成结果检查、版本和归档。</td><td>对照实机确认已连接工具；从 WorkBuddy 任务提交一段小规模生成任务；检查状态、回收结果、记录一次问题并修订复跑。</td><td>调用证据；漫剧片段的输入、提示词、生成结果/状态、质检和归档记录。</td></tr>
+  <tr><th>第 2 天下午</th><td>小云雀（GMOM）视频流程与 Skill 封装；生成结果检查、版本和归档。操作内容待新的实测素材补充。</td><td>待补充新的实测步骤与验收要求。</td><td>待补充流程输入、实际操作、运行状态、视频结果与 Skill 测试记录。</td></tr>
  </tbody></table></div>
- <div class="callout"><b>阅读顺序：</b>先看基础概念与面板，再完整学习知识库单元，随后练习飞书连接、专家团与项目汇报；第二天先完成 HTML + CSV 工作台，再查找和试用 Skill、创建 Skill 并多轮测试，最后学习 API / MCP / CLI 与小云雀流程。顶部目录可直达每个主题、实操和资料。</div>
+ <div class="callout"><b>阅读顺序：</b>先看基础概念与面板，再完整学习知识库单元，随后练习飞书连接、专家团与项目汇报；第二天先完成 HTML + CSV 工作台，再查找和试用 Skill、创建 Skill 并多轮测试，小云雀（GMOM）新流程内容待补充后学习。顶部目录可直达每个主题、实操和资料。</div>
 </section>
 
 <section class="section" id="prep">
@@ -1566,54 +1565,6 @@ E01,006,站台远景,林澄,远处车灯穿过雨幕,已采用,,v1,不补充车�
  <div class="callout warn"><b>关于“工作台是不是 HTML 实现的？”</b>WorkBuddy 官方文档把“轻量发布”描述为发布本地 HTML 页面，也说明可结合 CSV 构建轻应用。因此这门课里的漫剧项目工作台，是在 WorkBuddy 中生成和维护的 HTML 页面与 CSV 数据；它不是 WorkBuddy 桌面客户端面板的实现说明。具体运行、发布和协作限制按当前产品版本实测。</div>
 </section>
 
-<section class="section" id="connect">
- <div class="section-head"><div><div class="eyebrow">11 · API / MCP / CLI 连接与调用</div><h2>API、MCP、CLI、Connector 和 Skill 分别是什么</h2></div><p>了解使用者需要的差异，不把开发 Connector 包当成本课目标。</p></div>
- <div class="scroll"><table><thead><tr><th>名称</th><th>一句话说明</th><th>对学员的实际意义</th></tr></thead><tbody>
-  <tr><td><b>API</b></td><td>服务对外提供的程序调用接口。</td><td>有 API 不代表 WorkBuddy 已经能直接调用；还要有符合客户端的接入方式和授权。</td></tr>
-  <tr><td><b>MCP</b></td><td>让 AI 客户端按标准方式发现和调用工具的协议。</td><td>如果服务通过 MCP 接入并授权，WorkBuddy 任务可以调用它暴露的工具；能调用哪些操作取决于服务配置。</td></tr>
-  <tr><td><b>CLI</b></td><td>可以从命令行运行的软件或工具。</td><td>需确认工具已安装、已登录/授权、状态可用、输入参数和输出位置；CLI 本身不像 MCP 那样天然提供统一的工具说明。</td></tr>
-  <tr><td><b>Connector</b></td><td>WorkBuddy 侧用于安装、授权和调用外部服务/能力的扩展入口。</td><td>用户先在 WorkBuddy 中找到实际连接器并授权，在任务中启用，再发起目标明确的操作。</td></tr>
-  <tr><td><b>Skill</b></td><td>教 Agent 何时、怎样使用一项工具或重复工作流程的说明与资源。</td><td>CLI + Skill 常配合使用：连接器提供执行通道，Skill 提供命令用途、参数、示例和错误处理说明。</td></tr>
- </tbody></table></div>
- <div class="callout"><b>官方开发文档对 Connector 作者的选型：</b>接入 API 服务或开发私有工具可考虑 MCP + Skill；接入已有 CLI 工具可考虑 CLI + Skill。这个选择是 Connector 接入方案，不表示普通学员要自行编写 MCP Server 或 CLI Connector 包。本课以使用者视角完成安装/授权/调用。</div>
- <div class="lab">
-  <div class="lab-head"><h3>练习 4｜从 WorkBuddy 调用已接通的小云雀能力</h3><p>工具名、平台参数、连接状态提示和输出位置，用课程现场实机核验表填写。</p></div>
-  <div class="lab-body">
-   <div class="callout warn"><b>平台已确定为小云雀，具体连接信息待实测补录：</b>课程负责人已确认可以打通并复跑。以下提供通用的 WorkBuddy 调用顺序；授课前把实测的 Connector / Skill 名称、授权入口、平台支持参数和成功状态补进核验表，不猜按钮、参数或命令。</div>
-   <div class="scroll"><table><thead><tr><th>操作前核对</th><th>填写当前实机结果</th></tr></thead><tbody>
-    <tr><td>WorkBuddy 客户端版本 / 操作系统</td><td>________________________________</td></tr>
-    <tr><td>WorkBuddy 中实际显示的连接器或 Skill 名称</td><td>________________________________</td></tr>
-    <tr><td>连接状态；授权是否有效；需要的平台账号</td><td>________________________________</td></tr>
-    <tr><td>任务内如何启用（按当前“+”菜单或已授权连接器入口）</td><td>________________________________</td></tr>
-    <tr><td>生成成功时可看到的实际状态/结果文件</td><td>________________________________</td></tr>
-    <tr><td>回收结果、保存到项目目录的方法</td><td>________________________________</td></tr>
-   </tbody></table></div>
-   <ol class="steps">
-    <li><b>安装并授权。</b>打开左侧“专家·技能·连接器”中的连接器页签，找到课程现场确认的生成 Connector，点卡片右上角“+”，按提示完成安装、登录或授权。CLI 型 Connector 的安装和认证状态由其配置决定；以卡片的真实状态提示为准。不要把密码或 Token 粘贴进普通对话。</li>
-    <li><b>确认能用。</b>回到连接器页确认它已连接；如任务提示授权失效，使用页面的“重新连接”引导完成授权，再检查状态。不要把“已安装”误当成“已授权”。</li>
-    <li><b>新建片段任务。</b>关联个人项目目录和本次要用的剧情/分镜/参考文件；描述清楚只处理哪一段，避免误用整集素材。</li>
-    <li><b>在任务里启用。</b>点击输入框左下角“+ → 连接器”，打开刚才已授权的连接器；或者从已授权连接器卡片选择“去对话”。需要时检查任务中的 Skill 是否与该 CLI 能力配套。</li>
-    <li><b>先检查输入。</b>要求 WorkBuddy 摘要它读到的输入文件、片段范围和准备提交的参数；用平台本身支持的选项，不假设所有服务都接受同一类参数。</li>
-    <li><b>发送明确的生成请求。</b>说清画面主体、动作、场景、输出数量/规格（只填平台真实支持的字段）和保存位置。若需要外部写入或提交，检查任务确认提示。</li>
-    <li><b>等待并检查实际状态。</b>区分“WorkBuddy 已提交”“平台已接受”“生成完成”“文件已回收”。提交成功不是成片完成。</li>
-    <li><b>回收结果并复核。</b>确认结果可打开、文件路径正确、版本命名清楚。与原镜头目标对照，记一条具体的连续性/构图/动作差异。</li>
-    <li><b>失败时留证。</b>保留实际错误提示或任务状态；按官方连接器授权提示处理。不要猜错误码，不在课堂记录中暴露凭证。</li>
-   </ol>
-   <div class="prompt"><span class="label">可复制｜先确认再提交的调用指令</span><button class="copy" type="button">复制</button>请在本任务中使用当前已经连接并授权的小云雀能力（具体 Connector / Skill 名称以课堂实机核验后补入），处理我提供的 E01-003 镜头。
-
-在调用前先列出：
-- 你将使用的输入文件与镜头范围；
-- 连接器/Skill 的实际名称；
-- 准备提交的内容和平台真实支持的参数；
-- 结果计划保存的位置。
-
-如果缺少必要信息、连接器未授权，或无法确认输出位置，请先暂停并告诉我缺什么；不要猜测参数，也不要把密钥写入回复。
-确认后再提交任务。完成后分别报告：WorkBuddy 调用状态、平台任务状态、是否生成完成、结果文件位置、尚未完成的环节。</div>
-   <div class="outcome"><b>流程跑通的证据：</b>至少有 WorkBuddy 任务对话或调用记录、平台返回状态或真实结果、落地文件/位置、一次对照检查。遇到排队或服务故障时，保留状态和已完成环节，不把“已提交”记成“已生成”。</div>
-  </div>
- </div>
-</section>
-
 <section class="section" id="clipflow">
  <div class="section-head"><div><div class="eyebrow">12 · 漫剧工作流</div><h2>用一个片段把能力连起来</h2></div><p>选择能在课堂完成的短片段，重点是流程可追踪。</p></div>
  <div class="flow"><span>剧情与人物设定</span><i>→</i><span>分镜/镜头需求</span><i>→</i><span>Skill 整理与检查</span><i>→</i><span>WorkBuddy 调用 CLI</span><i>→</i><span>生成状态与结果</span><i>→</i><span>人工质检</span><i>→</i><span>版本归档与工作台登记</span></div>
@@ -1669,7 +1620,7 @@ E01,006,站台远景,林澄,远处车灯穿过雨幕,已采用,,v1,不补充车�
    <li>复核项目 PPT 中的关键事实与来源；课堂未完成的，补齐 V1 或另存 V2。</li>
    <li>修订自己的 Skill，并用至少两类输入复测。</li>
    <li>更新 HTML 工作台和 CSV 中的个人镜头状态、版本与结果路径。</li>
-   <li>独立从 WorkBuddy 调用一次已连接的 CLI；保存成功证据或真实失败状态。</li>
+   <li>小云雀新流程补充后，按实际流程完成视频生成与结果记录。</li>
    <li>记录一项片段质检问题、一次修订和修订后的结果。</li>
    <li>检查所有提交文件不含 Token、API Key、密码或不应公开的素材。</li>
   </ul><p><b>提交：</b>项目汇报及事实核验记录、Skill 文件/使用说明、测试记录、HTML + CSV、CLI 调用记录、生成文件或状态、质检与修订记录。</p></article>
@@ -1863,7 +1814,7 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
   mapLink.appendChild(mapImage);mapPage.appendChild(mapLink);addPage('WorkBuddy 概念关系图',[mapPage],'relationship-map');
  }
  addPage('封面｜WorkBuddy 智能体实训课',[hero]);
- ['prep','materials','concepts','panel','knowledge-base','project-application','wb-management','cases','workbench','day2','connect','clipflow','assignments','sources'].forEach(function(id){
+ ['prep','materials','concepts','panel','knowledge-base','project-application','wb-management','cases','workbench','day2','clipflow','assignments','sources'].forEach(function(id){
    if(id==='panel'){
     var ps=main.querySelector('#panel'),ph=ps&&Array.prototype.find.call(ps.children,function(n){return n.classList&&n.classList.contains('section-head');}),pf=main.querySelector('#panel-image');
     if(ps&&pf){emitTopic('1.4｜面板、任务、目录与权限','操作界面图｜开篇总览',[ph,pf],'panel-reference');}
