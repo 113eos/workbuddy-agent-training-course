@@ -1740,7 +1740,9 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
  var main=document.querySelector('main');
  var hero=document.getElementById('course'),controls=document.getElementById('flip-controls'),toc=document.querySelector('.toc'),tocMenu=document.querySelector('.toc-menu');
  if(!main||!hero||!controls)return;
- var pandaGuideFallback=main.querySelector('#panda-flow');pandaGuideFallback=pandaGuideFallback?pandaGuideFallback.cloneNode(true):null;
+ var pandaGuideSource=main.querySelector('#panda-flow');
+ var pandaGuideFallback=pandaGuideSource?pandaGuideSource.cloneNode(true):null;
+ if(pandaGuideSource)pandaGuideSource.remove();
  var mapSection=main.querySelector('#map');
  if(mapSection&&tocMenu){var details=document.createElement('details');details.className='map-overview';details.innerHTML='<summary>展开两天课程地图（学习内容 · 实操 · 个人产出）</summary>';details.appendChild(mapSection);tocMenu.appendChild(details);}
  document.querySelectorAll('a[href="#map"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(toc)toc.open=true;var d=document.querySelector('.map-overview');if(d)d.open=true;setTimeout(function(){var m=document.getElementById('map');if(m)m.scrollIntoView({behavior:'smooth',block:'start'});},30);});});
@@ -1856,16 +1858,15 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
  var footer=main.querySelector('footer.foot');if(footer)emitTopic('课程资料','课件版本与适用说明',[footer]);
   // Remove only pages whose content area has no text, image, SVG, media, table or rule.
   pages=pages.filter(function(x){var body=x.node.querySelector('.flip-page-content');if(!body)return false;var text=(body.innerText||body.textContent||'').replace(/\s+/g,'').trim();var visual=body.querySelector('img,svg,canvas,video,iframe,table,hr');if(text||visual)return true;x.node.remove();return false;});
- // Build the complete one-key guide from its source card immediately after page 106.
- // This keeps all five steps visible even if the topic splitter changes.
- var pandaFlowPages=pages.filter(function(x){return x.node.id==='panda-flow'||x.title.indexOf('熊猫短剧 1.2 × 小云雀')>=0;});
- pages=pages.filter(function(x){if(pandaFlowPages.indexOf(x)>=0)x.node.remove();return pandaFlowPages.indexOf(x)<0;});
- if(pandaGuideFallback){
+ // Render the untouched source card as one full page after P106.
+ // It is removed from the section walker above, so it cannot be split into empty fragments.
+ var pandaFlowPages=[];
+ if(pandaGuideFallback&&(pandaGuideFallback.textContent||'').trim()){
   pandaGuideFallback.removeAttribute('id');
   addPage('视频工作流｜07.1 熊猫短剧 1.2 × 小云雀一键流指南',[pandaGuideFallback],'panda-flow');
   pandaFlowPages=[pages[pages.length-1]];
+  pages.splice.apply(pages,[106,0].concat(pandaFlowPages));
  }
- if(pandaFlowPages.length)pages.splice.apply(pages,[106,0].concat(pandaFlowPages));
  var healthPage=pages.find(function(x){return x.node.id==='kb-health-check'||/第\s*15\s*步：运行一次知识库健康检查/.test(x.title+' '+(x.node.innerText||x.node.textContent||''));});if(healthPage)healthPage.node.id='kb-health-check';
  var note=document.createElement('div');note.className='flipbook-note';note.innerHTML='<b>翻页说明：</b>每个主题单独成页；内容较长时按步骤或表格行拆成同一主题下的续页，页码为阅读顺序；课程地图和三级目录在顶部菜单。';main.replaceChildren(note,book);
  var current=0,counter=document.getElementById('flip-count'),fill=document.getElementById('flip-progress-fill'),prev=document.getElementById('flip-prev'),next=document.getElementById('flip-next');
