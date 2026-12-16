@@ -1741,7 +1741,7 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
  var hero=document.getElementById('course'),controls=document.getElementById('flip-controls'),toc=document.querySelector('.toc'),tocMenu=document.querySelector('.toc-menu');
  if(!main||!hero||!controls)return;
  var pandaGuideSource=main.querySelector('#panda-flow');
- var pandaGuideFallback=pandaGuideSource?pandaGuideSource.cloneNode(true):null;
+ var pandaGuideMarkup=pandaGuideSource?pandaGuideSource.innerHTML:'';
  if(pandaGuideSource)pandaGuideSource.remove();
  var mapSection=main.querySelector('#map');
  if(mapSection&&tocMenu){var details=document.createElement('details');details.className='map-overview';details.innerHTML='<summary>展开两天课程地图（学习内容 · 实操 · 个人产出）</summary>';details.appendChild(mapSection);tocMenu.appendChild(details);}
@@ -1858,12 +1858,14 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
  var footer=main.querySelector('footer.foot');if(footer)emitTopic('课程资料','课件版本与适用说明',[footer]);
   // Remove only pages whose content area has no text, image, SVG, media, table or rule.
   pages=pages.filter(function(x){var body=x.node.querySelector('.flip-page-content');if(!body)return false;var text=(body.innerText||body.textContent||'').replace(/\s+/g,'').trim();var visual=body.querySelector('img,svg,canvas,video,iframe,table,hr');if(text||visual)return true;x.node.remove();return false;});
- // Render the untouched source card as one full page after P106.
- // It is removed from the section walker above, so it cannot be split into empty fragments.
+ // Rebuild the complete guide card from its original HTML, then place it after P106.
+ // Keeping the source markup intact avoids the section walker's split path.
  var pandaFlowPages=[];
- if(pandaGuideFallback&&(pandaGuideFallback.textContent||'').trim()){
-  pandaGuideFallback.removeAttribute('id');
-  addPage('视频工作流｜07.1 熊猫短剧 1.2 × 小云雀一键流指南',[pandaGuideFallback],'panda-flow');
+ if(pandaGuideMarkup.trim()){
+  var pandaGuideCard=document.createElement('div');
+  pandaGuideCard.className='lab';
+  pandaGuideCard.innerHTML=pandaGuideMarkup;
+  addPage('视频工作流｜07.1 熊猫短剧 1.2 × 小云雀一键流指南',[pandaGuideCard],'panda-flow');
   pandaFlowPages=[pages[pages.length-1]];
   pages.splice.apply(pages,[106,0].concat(pandaFlowPages));
  }
