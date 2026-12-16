@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="WorkBuddy 智能体实训课学生课件：面板实操、知识库、工作台、Skill 查找与创建、视频工作流、作业与拓展案例。">
+<meta name="description" content="WorkBuddy 智能体实训课学生课件：面板实操、知识库、项目拓展、Skill 管理与创建、工作台、视频工作流与作业。">
 <title>WorkBuddy 智能体实训课｜学生课件</title>
 <style>
 :root{--paper:#f4f5f8;--white:#fff;--ink:#172033;--muted:#5c6578;--line:#dfe3eb;--blue:#284ee8;--blue2:#162f9b;--lime:#dcf275;--orange:#ff765a;--soft:#eaf0ff;--dark:#101a31;--green:#1c7952;--greenbg:#e9f7ef;--yellow:#fff4d5;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -40,44 +40,47 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
 <body id="top">
 <header class="bar"><div class="barin">
  <a class="logo" href="#top"><span class="mark">WB</span><span>WorkBuddy 实训课</span></a>
- <nav class="quicknav" aria-label="核心课程导航"><a href="#panel">面板实操</a><a href="#knowledge-base">知识库</a><a href="#workbench">工作台</a><a href="#day2">Skill 查找与创建</a><a href="#clipflow">视频工作流</a><a href="#assignments">作业</a></nav>
+ <nav class="quicknav" aria-label="核心课程导航"><a href="#panel">面板实操</a><a href="#knowledge-base">知识库</a><a href="#day2">Skill 管理与创建</a><a href="#workbench">工作台</a><a href="#clipflow">视频工作流</a><a href="#assignments">作业</a></nav>
  <details class="toc"><summary>课程目录 <span class="toc-count">课程主线与拓展内容</span></summary>
   <div class="toc-menu">
-   <div class="toc-group"><h3>一级｜课程导览与准备</h3>
+   <div class="toc-group"><h3>一级｜课程导览、准备与练习材料</h3>
     <a href="#map"><span class="toc-num">01</span><span>课程地图与两天安排</span></a>
     <a href="#prep"><span class="toc-num">02</span><span>课前准备与客户端熟悉</span></a>
+    <a href="#materials"><span class="toc-num">02.1</span><span>练习包与文件下载</span></a>
    </div>
-   <div class="toc-group"><h3>一级｜核心实操主线</h3>
-    <a href="#concepts"><span class="toc-num">03.1</span><span>基础概念预习</span></a>
+   <div class="toc-group"><h3>一级｜面板、知识库与项目拓展</h3>
+    <a href="#concepts"><span class="toc-num">03.1</span><span>面板实操基础概念</span></a>
     <a href="#panel"><span class="toc-num">03.2</span><span>面板实操</span></a>
     <a href="#knowledge-base"><span class="toc-num">04</span><span>知识库</span></a>
-    <div class="toc-sub" aria-label="04 知识库单元内导航">
+    <div class="toc-sub" aria-label="04 知识库与项目拓展导航">
      <a href="#kb-obsidian"><span class="toc-num">04.1</span><span>本地建库与 Obsidian</span></a>
      <a href="#kb-profile"><span class="toc-num">04.2</span><span>工作画像、总览与索引</span></a>
      <a href="#kb-intake"><span class="toc-num">04.3</span><span>资料收录与项目分流</span></a>
      <a href="#kb-first-compile"><span class="toc-num">04.4</span><span>首次编译与来源回查</span></a>
      <a href="#kb-final-check"><span class="toc-num">04.5</span><span>最终验收</span></a>
      <a href="#kb-periodic-maintenance"><span class="toc-num">04.6</span><span>周期维护</span></a>
+     <a href="#project-application"><span class="toc-num">04.7</span><span>飞书、专家协作与 PPT</span></a>
+     <a href="#feishu"><span class="toc-num">04.7.1</span><span>飞书资料读取与连接器</span></a>
+     <a href="#expert-report"><span class="toc-num">04.7.2</span><span>专家与专家团协作</span></a>
+     <a href="#ppt-workflow"><span class="toc-num">04.7.3</span><span>项目汇报 PPT</span></a>
+     <a href="#wb-management"><span class="toc-num">04.8</span><span>WorkBuddy 功能管理</span></a>
+     <a href="#cases"><span class="toc-num">04.9</span><span>官方实践与真实案例</span></a>
     </div>
-    <a href="#workbench"><span class="toc-num">05</span><span>工作台</span></a>
-    <a href="#day2"><span class="toc-num">06</span><span>Skill 查找与创建</span></a>
+   </div>
+   <div class="toc-group"><h3>一级｜Skill、工作台与视频工作流</h3>
+    <a href="#day2"><span class="toc-num">05</span><span>Skill 管理与创建</span></a>
+    <a href="#workbench"><span class="toc-num">06</span><span>工作台</span></a>
     <a href="#clipflow"><span class="toc-num">07</span><span>视频工作流</span></a>
     <div class="toc-sub" aria-label="07 视频工作流单元内导航"><a href="#panda-flow"><span class="toc-num">07.1</span><span>熊猫短剧 1.2 × 小云雀一键流</span></a></div>
+   </div>
+   <div class="toc-group"><h3>一级｜作业与课程附录</h3>
     <a href="#assignments"><span class="toc-num">08</span><span>作业与最终项目成果</span></a>
     <div class="toc-sub" aria-label="08 作业单元内导航">
      <a href="#assignment-day1"><span class="toc-num">08.1</span><span>第一天个人作业</span></a>
      <a href="#assignment-day2"><span class="toc-num">08.2</span><span>第二天个人作业</span></a>
      <a href="#project"><span class="toc-num">08.3</span><span>两天最终个人项目</span></a>
     </div>
-   </div>
-   <div class="toc-group"><h3>一级｜拓展实操与案例</h3>
-    <a href="#project-application"><span class="toc-num">09</span><span>飞书、专家协作与 PPT</span></a>
-    <a href="#wb-management"><span class="toc-num">10</span><span>WorkBuddy 功能管理</span></a>
-    <a href="#cases"><span class="toc-num">11</span><span>官方实践与真实案例</span></a>
-   </div>
-   <div class="toc-group"><h3>一级｜练习资料与来源</h3>
-    <a href="#materials"><span class="toc-num">12.1</span><span>练习包与文件下载</span></a>
-    <a href="#sources"><span class="toc-num">12.2</span><span>官方资料、案例与来源</span></a>
+    <a href="#sources"><span class="toc-num">09</span><span>官方资料与来源（附录）</span></a>
    </div>
   </div>
  </details> 
@@ -86,7 +89,7 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
 <section class="hero wrap" id="course">
  <div class="hero-grid">
   <div><div class="kicker">两天 · 学生课件 · 个人实训</div><h1>WorkBuddy<span>智能体实训课</span></h1>
-   <p class="intro">课程按一条主线展开：面板实操 → 知识库 → 工作台 → Skill 查找与创建 → 视频工作流 → 作业。课程还保留飞书资料读取、专家协作、项目汇报 PPT、WorkBuddy 功能管理与真实案例，作为拓展实操和参考。</p>
+   <p class="intro">课程按一条主线展开：面板实操 → 知识库 → Skill 管理与创建 → 工作台 → 视频工作流 → 作业。飞书资料读取、连接器、专家与专家团协作、项目汇报 PPT、WorkBuddy 功能管理和真实案例，安排在知识库之后、Skill 之前作为拓展实操。</p>
    <div class="chips"><span class="chip">12 小时课堂学习</span><span class="chip">每个半天都有实操</span><span class="chip">个人完成与归档</span><span class="chip">以当前客户端实机为准</span></div>
   </div>
   <aside class="hero-note"><div><div class="stamp">本课的完成标准</div><p><strong>能找到入口、能组织项目、能用对能力、能检查结果。</strong></p><p>不是记住菜单名称，而是把一段真实的制作任务从输入资料推进到可检查的产物。</p></div><div class="stamp">课件版本 · 2026.12</div></aside>
@@ -99,11 +102,11 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
  <div class="section-head"><div><div class="eyebrow">01 · 课程地图</div><h2>两天学习路线</h2></div><p>学习内容、实操方法和个人产出分别列出；课堂留有跟做与独立练习的时间。</p></div>
  <div class="scroll"><table><thead><tr><th>课堂</th><th>学习内容</th><th>实操方法</th><th>学生产出</th></tr></thead><tbody>
   <tr><th>第 1 天上午</th><td>面板实操基础概念；WorkBuddy 面板、新建任务、工作区、分组和权限；按 Obsidian 原课件顺序启动知识库。</td><td>定位主要面板入口；新建个人练习任务、选择工作目录；先建本地知识库文件夹、用 Obsidian 打开、创建目录和运行规则，再进入第 5 步建立工作画像、总览与索引。</td><td>概念配对记录；WorkBuddy 入口清单；个人任务与目录；知识库基础目录、运行规则和经本人确认的工作画像初稿。</td></tr>
-  <tr><th>第 1 天下午</th><td>工作台定位、HTML 页面、项目文件夹、素材数据扫描、手动刷新和押镖案例。</td><td>按六步流程提出工作台需求、确认更新路线、生成文件、打开检查并完成一次素材刷新。</td><td>工作台 HTML、素材扫描脚本、数据文件与刷新入口；押镖案例统计说明。</td></tr>
-  <tr><th>第 2 天上午</th><td>Skill 查找、安装与试用；创建最小 Skill；通过素材复刻对白风格并多轮测试。</td><td>先判断需求并查找现成 Skill；没有合适的，再整理对白样本、创建双模式 Skill、测试并修订。</td><td>Skill 查找与试用记录；对白风格复刻 Skill、提示词和测试记录。</td></tr>
+  <tr><th>第 1 天下午</th><td>知识库整理与项目应用拓展：飞书资料读取与连接器、专家与专家团协作、项目汇报 PPT、WorkBuddy 功能管理及官方实践案例。</td><td>按授权只读读取资料；核对专家或专家团能力卡，确认大纲并做来源核验；逐项检查功能管理入口，再按案例步骤复盘。</td><td>飞书读取记录、专家协作记录、项目汇报 PPT 或大纲、事实核验清单、功能管理记录和案例复盘。</td></tr>
+  <tr><th>第 2 天上午</th><td>Skill 管理与创建；HTML + CSV 项目工作台。</td><td>先查找、安装并试用现成 Skill；不合适再创建并用不同输入测试；按六步生成工作台、打开检查并刷新素材。</td><td>Skill 查找与测试记录、对白风格复刻 Skill；工作台 HTML、素材扫描脚本、数据文件和刷新入口；押镖案例统计说明。</td></tr>
   <tr><th>第 2 天下午</th><td>熊猫短剧 1.2 × 小云雀视频工作流：喂剧本、定风格、出资产清单、出资产图、出执行包、生成视频；核对参数、运行状态、结果与归档。</td><td>按一键流指南完成 5 步操作；核对资产图、执行包、视频文件和复核记录。</td><td>项目输出目录、资产图、执行包、视频结果、参数确认和质检记录；再根据复跑结果封装并测试 Skill。</td></tr>
  </tbody></table></div>
- <div class="callout"><b>阅读顺序：</b>按主线学习：面板实操 → 知识库 → 工作台 → Skill 查找与创建 → 视频工作流 → 作业。飞书、专家协作、项目汇报和功能管理作为拓展实操；练习包与来源可从目录直达。顶部目录可直达课件内容和练习资料。</div>
+ <div class="callout"><b>阅读顺序：</b>面板实操 → 知识库 → 拓展实操（飞书资料读取与连接器、专家与专家团、项目汇报 PPT、功能管理和真实案例）→ Skill 管理与创建 → 工作台 → 视频工作流 → 作业。练习包从课程准备区进入；官方来源列为附录。</div>
 </section>
 
 <section class="section" id="prep">
@@ -119,13 +122,13 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
  </div>
 </section>
 <section class="section" id="materials">
- <div class="section-head"><div><div class="eyebrow">附加资料 · 网页课件与练习包</div><h2>本网页就是课件入口，练习材料从这里直达</h2></div><p>各模块内有学习内容、操作步骤、提示词、预期结果和验收方法；界面以当前 WorkBuddy 官方说明为准。</p></div>
+ <div class="section-head"><div><div class="eyebrow">02.1 · 网页课件与练习包</div><h2>本网页就是课件入口，练习材料从这里直达</h2></div><p>各模块内有学习内容、操作步骤、提示词、预期结果和验收方法；界面以当前 WorkBuddy 官方说明为准。</p></div>
  <div class="grid2">
   <article class="card">
    <h3>网页课件导航</h3>
    <p>从课程目录进入四个半天的学习模块；每个模块把概念学习和动手操作分开展示，按步骤完成提示词练习，再用验收项检查结果。</p>
-   <p><a href="#concepts">基础概念</a> · <a href="#panel">面板实操</a> · <a href="#knowledge-base">知识库完整流程</a><br><a href="#workbench">项目工作台</a> · <a href="#day2">Skill 查找与创建</a></p>
-   <p class="tiny">小云雀（GMOM）新流程内容待补充；本课件不保留旧版连接调用说明。</p>
+   <p><a href="#concepts">基础概念</a> · <a href="#panel">面板实操</a> · <a href="#knowledge-base">知识库完整流程</a><br><a href="#day2">Skill 管理与创建</a> · <a href="#workbench">项目工作台</a> · <a href="#clipflow">视频工作流</a></p>
+   <p class="tiny">视频工作流与小云雀一键流指南见第 07 单元；旧版连接调用章节继续删除。</p>
   </article>
   <article class="card">
    <h3>学员练习资料包</h3>
@@ -134,7 +137,7 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
   </article>
  </div>
  <div class="scroll"><table><thead><tr><th>可直接打开的练习文件</th><th>用在哪项实操</th><th>下载 / 查看</th></tr></thead><tbody>
-  <tr><td>剧情练习稿、人物与场景设定</td><td>第一天制作资料卡；第二天设计 Skill 和片段任务</td><td><a href="练习资料包/课堂素材/剧情练习稿.md" target="_blank">剧情练习稿</a> · <a href="练习资料包/课堂素材/人物与场景设定.md" target="_blank">人物与场景设定</a></td></tr>
+  <tr><td>剧情练习稿、人物与场景设定</td><td>第一天制作资料卡；第二天完成 Skill 与视频工作流练习</td><td><a href="练习资料包/课堂素材/剧情练习稿.md" target="_blank">剧情练习稿</a> · <a href="练习资料包/课堂素材/人物与场景设定.md" target="_blank">人物与场景设定</a></td></tr>
   <tr><td>分镜连续性测试表</td><td>测试 Skill 的正常输入、缺陷输入和待确认边界</td><td><a href="练习资料包/课堂素材/分镜连续性测试.csv" target="_blank">打开 CSV</a></td></tr>
   <tr><td>镜头工作台数据</td><td>生成 HTML 页面，检查字段映射、筛选和数据同步</td><td><a href="练习资料包/课堂素材/shots.csv" target="_blank">打开 shots.csv</a></td></tr>
   <tr><td>素材盘点样例</td><td>练习只读巡检、缺字段与疑似重复检查</td><td><a href="练习资料包/课堂素材/素材盘点.csv" target="_blank">打开素材盘点 CSV</a></td></tr>
@@ -1123,10 +1126,10 @@ status: active
 本次不要修复、移动、删除、合并或改写任何现有文件。请把检查报告保存到 `03_输出成果/YYYY-MM-DD_知识库健康检查.md`，按“正常、警告、需要确认”分组；每个问题写明文件路径、原因和最小修复建议。完成后返回摘要和报告路径。</code></pre></div><h5>验收报告与逐项修复</h5><figure class="kb-figure"><img loading="lazy" src="https://yunyinghui.feishu.cn/space/api/box/stream/download/asynccode/?code=ODFiZWNkYjE4Yjk2NThlZTg4M2EwNGM5YjhlMjBjMzlfTFd6OU4xd2ZHSmNBZHpBeTlPOTl1YWkzT3U2d3NRMkRfVG9rZW46TE1vbWJJSkcxb0ZmdXZ4cjRlVGNEYXpHblNiXzE3ODcxNjk5Mzc6MTc4NzE3MzUzN19WNA&amp;add_watermark=true&amp;scene_type=CCM" alt=""></figure><p><strong>验收</strong></p><ul><li>健康检查只生成了一份报告。</li><li>它没有趁机批量修改知识库。</li><li>每个问题有具体文件和修复建议。</li><li>不确定的问题放在“需要确认”，没有擅自删除。</li></ul><p>确认报告后，一次只修一个问题：</p><div class="prompt"><span class="label">提示词 / 模板</span><button class="copy" type="button">复制</button><pre><code>请只修复健康检查报告中的第【填写序号】项。开始前说明将修改哪些文件；不要顺便处理其他问题。完成后重新检查这一项并返回改动清单。</code></pre></div></article><article class="card kb-topic" id="kb-periodic-maintenance"><h3>周期维护与半自动检查</h3><p>等你手动跑顺以后，可以设置每周健康检查、月度索引更新和待处理提醒。自动化只负责重复检查；删除、合并、处理冲突等高风险动作仍应由你确认。</p></article></div>
 </section>
 <section class="section" id="project-application">
- <div class="section-head"><div><div class="eyebrow">09 · 拓展实操｜飞书、专家协作与 PPT</div><h2>项目应用：飞书读取、专家协作与 PPT</h2></div><p>核对资料授权和来源，确认协作范围与大纲，再完成可复查的汇报。</p></div>
+ <div class="section-head"><div><div class="eyebrow">04.7 · 拓展实操｜飞书读取、专家协作与 PPT</div><h2>项目应用：飞书读取、专家协作与 PPT</h2></div><p>核对资料授权和来源，确认协作范围与大纲，再完成可复查的汇报。</p></div>
  <div class="grid3">
 <article class="card" id="feishu">
-  <h3>飞书接入：连接器与 CLI</h3>
+  <h3>04.7.1｜飞书资料读取：连接器与 CLI</h3>
   <p>连接器和飞书 CLI 都能让 WorkBuddy 在授权范围内使用飞书资料，但它们是不同入口。先看当前账号实际提供的连接器；若无适用的飞书资料连接器，再按官方 CLI 流程完成一次只读读取。飞书助理用于从飞书等入口远程发起/跟进任务，也不等同于文档读取连接器或 CLI。</p>
   <div class="scroll"><table><thead><tr><th>入口</th><th>用来做什么</th><th>本课验证方式</th></tr></thead><tbody>
    <tr><td>WorkBuddy 连接器</td><td>将当前支持的外部服务授权接入任务；权限按连接器和账号授权分别控制。</td><td>查看卡片、授权、在任务输入框“+ → 连接器”启用，做只读查询。</td></tr>
@@ -1165,7 +1168,7 @@ lark-cli auth status</code></pre></div>
   <div class="outcome"><b>个人产出：</b>一份飞书只读读取记录，含所用入口（连接器或 CLI）、授权状态、文档标题、可读范围、两条原文核对记录和未解决问题。</div>
  </article>
 <article class="card" id="expert-report">
-  <h3>先用单个专家，再用专家团完成项目任务</h3>
+  <h3>04.7.2｜专家与专家团协作</h3>
   <p>WorkBuddy 官方把专家作为可调用的专业角色，把专家团作为多位专家分工协作的方式；Skill 是执行能力。专家本身不等于系统权限，实际文件或外部服务访问还取决于任务提供的材料及所启用的 Skill / 连接器。</p>
   <h4>案例 1｜召唤现成专家，完成一次单点检查</h4>
   <ol class="steps">
@@ -1219,7 +1222,7 @@ lark-cli auth status</code></pre></div>
   <p class="tiny">课程协作流程参考 Obsidian「WorkBuddy 办公应用」；WorkBuddy 专家/专家团能力和入口以 <a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Expert-Center" target="_blank" rel="noreferrer">专家中心官方说明</a>及授课当天界面为准。</p>
  </article>
 <article class="card" id="ppt-workflow">
-  <h3>从项目资料到一份能汇报的 PPT</h3>
+  <h3>04.7.3｜从项目资料到汇报 PPT</h3>
   <p>先盘点项目材料，再确认汇报对象和问题，列大纲、做初稿、核对数据与事实，最后另存版本。缺失的项目进展、日期和数字一律列为待确认，不能用流畅文字补成事实。</p>
   <h4>准备清单</h4>
   <ul class="check">
@@ -1269,7 +1272,7 @@ lark-cli auth status</code></pre></div>
  </div>
 </section>
 <section class="section" id="wb-management">
- <div class="section-head"><div><div class="eyebrow">10 · 拓展实操｜WorkBuddy 功能管理</div><h2>管理 Skill、资料库、助理与定时任务</h2></div><p>按用途掌握各功能的入口、配置、调用和结果核验。</p></div>
+ <div class="section-head"><div><div class="eyebrow">04.8 · 拓展实操｜WorkBuddy 功能管理</div><h2>管理 Skill、资料库、助理与定时任务</h2></div><p>按用途掌握各功能的入口、配置、调用和结果核验。</p></div>
  <div class="grid2">
 <article class="card" id="wb-skill-management"><h3>第一天｜管理和使用别人已经做好的 Skill</h3>
    <p>WorkBuddy 官方把 Skill 定义为扩展任务能力的技能，可封装脚本与工作流，完成特定任务。技能页分“技能市场”和“已安装”：市场卡片可按综合、使用量、安装量或更新时间排序；热度只帮助发现，不代表安全或适配。第三方 Skill 可能读取本地文件、使用凭证或把输入发往第三方，安装前看来源、权限和脚本内容。</p>
@@ -1336,7 +1339,7 @@ lark-cli auth status</code></pre></div>
 
 
 <section class="section" id="cases">
- <div class="section-head"><div><div class="eyebrow">11 · 官方实践与真实案例</div><h2>把操作步骤放进真实问题里</h2></div><p>案例来源和真实性边界均在卡片中注明。</p></div>
+ <div class="section-head"><div><div class="eyebrow">04.9 · 官方实践与真实案例</div><h2>把操作步骤放进真实问题里</h2></div><p>案例来源和真实性边界均在卡片中注明。</p></div>
  <div class="case">
   <div class="case-top"><h3><span class="pill official">WorkBuddy 官方实践案例</span>批量重命名：先看预览，再确认执行</h3><span class="tiny">官方帮助文档</span></div>
   <div class="case-body"><p>WorkBuddy 官方“文件内容识别与处理”案例介绍了按文件日期、主题和类型批量命名。用户先把目标文件夹设为工作空间或拖入文件，再要求生成重命名预览表；只有查看并确认后才真正修改。官方建议先备份或小批量试跑，检查新旧文件名对照表。</p>
@@ -1391,13 +1394,13 @@ lark-cli auth status</code></pre></div>
    <p class="tiny">来源：<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Practice-Cases/Practice-Seven" target="_blank" rel="noreferrer">WorkBuddy 官方实践七：零代码制作本地应用</a>；<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Library/Lightweight-Publish" target="_blank" rel="noreferrer">轻量发布：HTML + CSV</a></p>
   </div>
  </div>
- <div class="callout good"><b>案例类型说明：</b>本页保留 4 个案例入口：文件处理、公开的素材归档实测、镜头状态整理、轻量项目页面。完整的 Skill 查找与创建单元及对白风格复刻案例，接在 HTML + CSV 工作台之后。小云雀一键流参数与操作步骤见 07.1；运行状态、实际结果与质检记录以复跑实测为准。</div>
+ <div class="callout good"><b>案例类型说明：</b>本页保留 4 个案例入口：文件处理、公开的素材归档实测、镜头状态整理、轻量项目页面。Skill 管理与创建及对白风格复刻案例，安排在本拓展案例之后、HTML + CSV 工作台之前；先建立可复用规则，再把项目素材、任务和统计放入工作台。小云雀一键流参数与操作步骤见 07.1；运行状态、实际结果与质检记录以复跑实测为准。</div>
 </section>
 <section class="section" id="day2">
- <div class="section-head"><div><div class="eyebrow">06 · Skill 查找与创建</div><h2>Skill 查找与创建</h2></div><p>从明确需求开始：先查找和试用现成 Skill；没有合适的，再创建自己的 Skill，并用真实材料反复验证。</p></div>
+ <div class="section-head"><div><div class="eyebrow">05 · Skill 管理与创建</div><h2>Skill 管理与创建</h2></div><p>从明确需求开始：先查找和试用现成 Skill；没有合适的，再创建自己的 Skill，并用真实材料反复验证。</p></div>
  <div class="skill-module grid2">
   <article class="card skill-submodule">
-   <h3>06.1 什么是 Skill，哪些需求适合整理成 Skill</h3>
+   <h3>05.1 什么是 Skill，哪些需求适合整理成 Skill</h3>
    <p>Skill 是一组可被调用的任务指令和配套资源，用来让智能体按明确规则处理一类任务。它可以记录执行步骤、判断要求和输出标准，也可以配合参考资料、脚本或模板。</p>
    <p>Skill 能把个人积累的工作规则、领域知识、内容处理方式或流程整理下来，供后续任务复用。是否要做成 Skill，重点看规则能不能说清、任务能不能复用、结果能不能检查。</p>
    <h4>需求判断</h4>
@@ -1411,7 +1414,7 @@ lark-cli auth status</code></pre></div>
    <p>如果每次任务目标和做法都不同，或还说不清什么结果才算合格，先把需求理清，再判断是否需要 Skill。重复频率只是一个信号，不是唯一标准。</p>
   </article>
   <article class="card skill-submodule">
-   <h3>06.2 Skill 的基本结构</h3>
+   <h3>05.2 Skill 的基本结构</h3>
    <pre><code>skill-name/
 ├── SKILL.md        # 必需：用途、触发条件和执行要求
 ├── references/     # 可选：执行时需要参考的资料
@@ -1427,7 +1430,7 @@ lark-cli auth status</code></pre></div>
    <p class="tiny"><a href="https://open.workbuddy.cn/docs/skill" target="_blank" rel="noreferrer">Skill 文件结构与子资源说明</a></p>
   </article>
   <article class="card skill-submodule">
-   <h3>06.3 先查找、安装并试用现成 Skill</h3>
+   <h3>05.3 先查找、安装并试用现成 Skill</h3>
    <p>WorkBuddy 技能市场位于左侧菜单 <b>「专家·技能·连接器」→「技能」</b>。先在技能市场浏览或搜索与任务相关的 Skill，找到候选后点击卡片上的「＋」安装；安装后可在对话中调用。</p>
    <ol class="steps">
     <li><b>说明任务：</b>写清楚要做什么、输入材料是什么、希望得到什么结果。</li>
@@ -1440,7 +1443,7 @@ lark-cli auth status</code></pre></div>
    <p class="tiny"><a href="https://open.workbuddy.cn/docs/skill" target="_blank" rel="noreferrer">WorkBuddy 技能市场的查找、安装与创建入口</a></p>
   </article>
   <article class="card skill-submodule">
-   <h3>06.4 创建自己的 Skill：先做一个最小版本</h3>
+   <h3>05.4 创建自己的 Skill：先做一个最小版本</h3>
    <p>在技能市场右上角选择 <b>「添加技能」→「创建技能」</b>，进入创建对话，补全提示词后开始创建。先围绕一个范围明确的任务写需求，不把多个无关目标塞进同一个 Skill。</p>
    <p>创建需求写清用途、触发条件、输入材料、处理步骤、输出结果，以及缺少信息时的处理方式。创建后用实际任务试用，记录偏差，再补充规则。</p>
    <div class="prompt"><span class="label">可复制｜最小 Skill 创建需求模板</span><button class="copy" type="button">复制</button>请帮我创建一个用于【具体任务】的 Skill。
@@ -1452,7 +1455,7 @@ lark-cli auth status</code></pre></div>
 输出：【需要交付的结果或格式】
 边界：【缺少信息时如何处理；是否保存文件；允许使用哪些外部服务】</div>
    <div class="skill-case">
-    <h4>06.4.1 素材创建案例：通过对白素材复刻风格</h4>
+    <h4>05.4.1 素材创建案例：通过对白素材复刻风格</h4>
     <p>把《练习台词整理.docx》作为参考材料，整理其中可复用的表达规律，再创建全新的对白风格复刻 Skill。素材用于提取风格规律，不作为新对白的句子或剧情来源。</p>
     <p>在 WorkBuddy 技能创建对话中附上素材；如果当前对话支持调用 <code>skill-creator</code>，就调用它并提交以下创建需求：</p>
     <div class="prompt"><span class="label">可复制｜创建对白风格复刻 Skill</span><button class="copy" type="button">复制</button>请帮我创建一个可以实现「对白风格复刻」的 Skill。以下是我给的参考对白样本。请创建一个全新的 Skill，不要去已有的 Skill 里拉取内容。目的是能把我已有的台词改成这种风格，或者根据这种风格来写剧本。下面给到的对白仅作为风格样本，严禁摘抄、洗稿、微调改写原句、复用原有剧情。只提取句式长短、停顿节奏、语气语感、遣词偏好、情绪表达方式、对话逻辑、口头禅、标点习惯、潜台词表达特征。
@@ -1462,7 +1465,7 @@ lark-cli auth status</code></pre></div>
 2. 创作模式：接收场景、人物、剧情需求，原创同风格剧本对白。
 
 输出前自检：不存在和参考样本高度近似的句子，保留风格气质，对白与情节为全新创作。</div>
-    <h4>06.4.2 清理素材并提炼风格规则</h4>
+    <h4>05.4.2 清理素材并提炼风格规则</h4>
     <ol class="steps">
      <li><b>清理素材：</b>检查段落并去除重复的“重新整理”内容及整理者旁白，只保留有效对白。</li>
      <li><b>分析九个维度：</b>句式长短、停顿节奏、语气语感、遣词偏好、情绪表达、对话逻辑、口头禅、标点习惯、潜台词表达特征。</li>
@@ -1472,7 +1475,7 @@ lark-cli auth status</code></pre></div>
      <li><b>加入原创性检查：</b>先抽取新内容的信息骨架，再按风格规律重新表达；生成前后检查是否接近参考原句或复用了原剧情。</li>
     </ol>
     <p>本案例素材整理记录：文档共 <b>2263 段</b>，去重后有 <b>140 条唯一对白</b>。有效对白用于提炼风格规律；重复内容和整理者旁白不纳入风格分析。</p>
-    <h4>06.4.3 将风格规律组成 Skill 文件</h4>
+    <h4>05.4.3 将风格规律组成 Skill 文件</h4>
     <pre><code>dialogue-style-replication/
 ├── SKILL.md
 ├── references/
@@ -1488,14 +1491,14 @@ lark-cli auth status</code></pre></div>
      <li><b>assets/reference-corpus.txt：</b>仅供相似度比对的参考语料，不作为生成素材。</li>
     </ul>
     <p>执行时先提取新内容的信息骨架，再按风格规律重新组织表达；创作时只依据新给出的场景、人物和剧情要求。</p>
-    <h4>06.4.4 多轮测试与修订</h4>
+    <h4>05.4.4 多轮测试与修订</h4>
     <div class="flow"><span>创建初版</span><i>→</i><span>用新材料试用</span><i>→</i><span>检查风格和原创要求</span><i>→</i><span>记录偏差并修订</span><i>→</i><span>再次试用</span></div>
     <p>测试要覆盖原句照抄、换词改写和全新对白：照抄与换词改写应被标出，全新对白应能通过检查。案例测试记录显示，照抄样本 3/3 被标为高风险，新对白样例未触发高风险。根据测试结果补规则、再测，稳定后再使用。课件只保留流程和检查方法，不放生成的剧本成品。</p>
     <div class="callout warn"><b>复刻边界：</b>学习和复用的是表达规律，不是原句、原人物关系或原剧情。参考语料只用于比对，不参与生成。</div>
    </div>
   </article>
   <article class="card skill-submodule">
-   <h3>06.5 后续流程案例：把跑通的视频流程封装成 Skill</h3>
+   <h3>05.5 后续流程案例：把跑通的视频流程封装成 Skill</h3>
    <p>后续案例将通过 Webhook 打通 WorkBuddy 与小云雀（GMOM）的 CLI，跑通一键视频生成流程，再把实际验证过的流程封装成 Skill。</p>
    <div class="flow"><span>打通 Webhook 与 CLI</span><i>→</i><span>跑通一键视频流程</span><i>→</i><span>记录输入、参数和结果</span><i>→</i><span>复跑并修订流程</span><i>→</i><span>封装 Skill</span><i>→</i><span>用新任务验收</span></div>
    <p>封装时要写清触发条件、输入要求、执行步骤、状态检查和异常处理。具体命令、参数、提示词与保存位置，以后续实测结果为准，不预先编写。</p>
@@ -1505,18 +1508,18 @@ lark-cli auth status</code></pre></div>
 </section>
 
 <section class="section" id="workbench">
- <div class="section-head"><div><div class="eyebrow">05 · 工作台</div><h2>工作台</h2></div><p>把项目素材、任务清单和统计数据放进项目文件夹中的一个本地页面。</p></div>
+ <div class="section-head"><div><div class="eyebrow">06 · 工作台</div><h2>工作台</h2></div><p>把项目素材、任务清单和统计数据放进项目文件夹中的一个本地页面。</p></div>
  <div class="grid2">
-  <article class="card"><h3>05.1 两个概念（30 秒）</h3><p><b>工作台是什么：</b>放在项目文件夹里的一个页面，用来看素材、管任务、看数据统计。</p><p><b>落地格式：</b>HTML，一个 <code>.html</code> 文件。双击用浏览器打开，不用安装软件、不用启动服务。</p></article>
-  <article class="card"><h3>05.2 六步做出来</h3><div class="flow"><span>提需求，先出方案</span><i>→</i><span>定更新方式</span><i>→</i><span>确认开做</span><i>→</i><span>看效果</span><i>→</i><span>打开方式</span><i>→</i><span>以后更新素材</span></div></article>
-  <article class="card"><h3>05.2.1 提需求，先出方案</h3><div class="prompt"><span class="label">可复制｜先出配色与布局方案</span><button class="copy" type="button">复制</button>帮我生成一个 工作台，主要用来放项目素材、任务清单、数据统计，@项目文件夹。你先给我出配色方案和布局模板，我满意了再往下做。</div><p><b>操作要点：</b>把 <code>@项目文件夹</code> 换成自己的素材文件夹。先看配色和布局方案，满意后再继续。工作台会放在这个项目文件夹下；本案例是在“押镖”文件夹里建 <code>工作台/</code> 子目录，让素材和看板放在一起。</p></article>
-  <article class="card"><h3>05.2.2 定更新方式</h3><div class="prompt"><span class="label">可复制｜确认素材变化后的更新方式</span><button class="copy" type="button">复制</button>我里面的东西变化了会自动更新吗？还是要我手动触发才更新？</div><p>确认后选择一种方式：<b>路线 A，手动刷新（推荐）</b>；或<b>路线 B，自动监听（需要配置）</b>。本案例选择路线 A。</p></article>
-  <article class="card"><h3>05.2.3 确认开做</h3><div class="prompt"><span class="label">可复制｜选择手动刷新路线</span><button class="copy" type="button">复制</button>路线 A。</div><p>本案例在项目文件夹下生成 <code>工作台/</code> 子目录，包含以下文件：</p><div class="scroll"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>工作台主页面，双击打开。</td></tr><tr><td><code>generate_data.py</code></td><td>扫描项目素材并生成数据的脚本。</td></tr><tr><td><code>data.js</code></td><td>扫描后自动生成的数据文件。</td></tr><tr><td><code>刷新素材.command</code></td><td>手动刷新素材数据的入口。</td></tr></tbody></table></div></article>
-  <article class="card"><h3>05.2.4 看一眼效果</h3><p>双击 <code>index.html</code>，检查图片、统计数据和中文是否正常显示。</p></article>
-  <article class="card"><h3>05.2.5 打开方式</h3><p>双击 <code>index.html</code>，用浏览器打开工作台。需要桌面快捷方式时，发送下面这句话：</p><div class="prompt"><span class="label">可复制｜创建桌面快捷方式</span><button class="copy" type="button">复制</button>帮我在桌面放个快捷方式，双击就能打开这个工作台。</div></article>
-  <article class="card"><h3>05.2.6 以后更新素材</h3><ol class="steps"><li>把新图、新稿等素材放进项目文件夹。</li><li>双击 <code>刷新素材.command</code>，重新扫描并生成数据。</li><li>回到浏览器按 <code>⌘R</code> 刷新页面；Windows 按 <code>Ctrl+R</code>。</li></ol><div class="callout"><b>Windows：</b>把刷新脚本和快捷方式分别改为 <code>刷新素材.bat</code>、<code>打开工作台.bat</code>；先安装 Python，并勾选 <code>Add to PATH</code>。</div></article>
-  <article class="card"><h3>05.3 提示词速查</h3><ol class="steps"><li><code>帮我生成一个 工作台，主要用来放项目素材、任务清单、数据统计，@项目文件夹。你先给我出配色方案和布局模板，我满意了再往下做。</code></li><li><code>我里面的东西变化了会自动更新吗？还是要我手动触发才更新？</code></li><li><code>路线 A。</code></li><li><code>帮我在桌面放个快捷方式，双击就能打开这个工作台。</code></li></ol></article>
-  <article class="card"><h3>05.4 案例：押镖《封神氪金路》</h3><p>项目包含 <b>118 张图、57 条分镜提示词、9 个视频、4 份剧本</b>。工作台扫描文件夹后，统计出 <b>223 项素材、22 个角色、8 个场景、12 集</b>；这些数字由脚本扫描计算，不需要手动填写。</p><p>配色采用“墨青鎏金”，取自主角苏斩月的墨青劲装和铜扣。</p></article>
+  <article class="card"><h3>06.1 两个概念（30 秒）</h3><p><b>工作台是什么：</b>放在项目文件夹里的一个页面，用来看素材、管任务、看数据统计。</p><p><b>落地格式：</b>HTML，一个 <code>.html</code> 文件。双击用浏览器打开，不用安装软件、不用启动服务。</p></article>
+  <article class="card"><h3>06.2 六步做出来</h3><div class="flow"><span>提需求，先出方案</span><i>→</i><span>定更新方式</span><i>→</i><span>确认开做</span><i>→</i><span>看效果</span><i>→</i><span>打开方式</span><i>→</i><span>以后更新素材</span></div></article>
+  <article class="card"><h3>06.2.1 提需求，先出方案</h3><div class="prompt"><span class="label">可复制｜先出配色与布局方案</span><button class="copy" type="button">复制</button>帮我生成一个 工作台，主要用来放项目素材、任务清单、数据统计，@项目文件夹。你先给我出配色方案和布局模板，我满意了再往下做。</div><p><b>操作要点：</b>把 <code>@项目文件夹</code> 换成自己的素材文件夹。先看配色和布局方案，满意后再继续。工作台会放在这个项目文件夹下；本案例是在“押镖”文件夹里建 <code>工作台/</code> 子目录，让素材和看板放在一起。</p></article>
+  <article class="card"><h3>06.2.2 定更新方式</h3><div class="prompt"><span class="label">可复制｜确认素材变化后的更新方式</span><button class="copy" type="button">复制</button>我里面的东西变化了会自动更新吗？还是要我手动触发才更新？</div><p>确认后选择一种方式：<b>路线 A，手动刷新（推荐）</b>；或<b>路线 B，自动监听（需要配置）</b>。本案例选择路线 A。</p></article>
+  <article class="card"><h3>06.2.3 确认开做</h3><div class="prompt"><span class="label">可复制｜选择手动刷新路线</span><button class="copy" type="button">复制</button>路线 A。</div><p>本案例在项目文件夹下生成 <code>工作台/</code> 子目录，包含以下文件：</p><div class="scroll"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>工作台主页面，双击打开。</td></tr><tr><td><code>generate_data.py</code></td><td>扫描项目素材并生成数据的脚本。</td></tr><tr><td><code>data.js</code></td><td>扫描后自动生成的数据文件。</td></tr><tr><td><code>刷新素材.command</code></td><td>手动刷新素材数据的入口。</td></tr></tbody></table></div></article>
+  <article class="card"><h3>06.2.4 看一眼效果</h3><p>双击 <code>index.html</code>，检查图片、统计数据和中文是否正常显示。</p></article>
+  <article class="card"><h3>06.2.5 打开方式</h3><p>双击 <code>index.html</code>，用浏览器打开工作台。需要桌面快捷方式时，发送下面这句话：</p><div class="prompt"><span class="label">可复制｜创建桌面快捷方式</span><button class="copy" type="button">复制</button>帮我在桌面放个快捷方式，双击就能打开这个工作台。</div></article>
+  <article class="card"><h3>06.2.6 以后更新素材</h3><ol class="steps"><li>把新图、新稿等素材放进项目文件夹。</li><li>双击 <code>刷新素材.command</code>，重新扫描并生成数据。</li><li>回到浏览器按 <code>⌘R</code> 刷新页面；Windows 按 <code>Ctrl+R</code>。</li></ol><div class="callout"><b>Windows：</b>把刷新脚本和快捷方式分别改为 <code>刷新素材.bat</code>、<code>打开工作台.bat</code>；先安装 Python，并勾选 <code>Add to PATH</code>。</div></article>
+  <article class="card"><h3>06.3 提示词速查</h3><ol class="steps"><li><code>帮我生成一个 工作台，主要用来放项目素材、任务清单、数据统计，@项目文件夹。你先给我出配色方案和布局模板，我满意了再往下做。</code></li><li><code>我里面的东西变化了会自动更新吗？还是要我手动触发才更新？</code></li><li><code>路线 A。</code></li><li><code>帮我在桌面放个快捷方式，双击就能打开这个工作台。</code></li></ol></article>
+  <article class="card"><h3>06.4 案例：押镖《封神氪金路》</h3><p>项目包含 <b>118 张图、57 条分镜提示词、9 个视频、4 份剧本</b>。工作台扫描文件夹后，统计出 <b>223 项素材、22 个角色、8 个场景、12 集</b>；这些数字由脚本扫描计算，不需要手动填写。</p><p>配色采用“墨青鎏金”，取自主角苏斩月的墨青劲装和铜扣。</p></article>
  </div>
 </section>
 
@@ -1671,7 +1674,7 @@ lark-cli auth status</code></pre></div>
 </section>
 
 <section class="section" id="sources">
- <div class="section-head"><div><div class="eyebrow">12 · 资料与来源</div><h2>官方资料、真实案例与课程设计边界</h2></div><p>本课已把官方功能解释和操作流程写在对应主题内；以下链接用于核对来源与查看版本变化。官方资料于 2026-12-15 复核，界面以授课当天版本为准。</p></div>
+ <div class="section-head"><div><div class="eyebrow">09 · 资料与来源</div><h2>官方资料、真实案例与课程设计边界</h2></div><p>本课已把官方功能解释和操作流程写在对应主题内；以下链接用于核对来源与查看版本变化。官方资料于 2026-12-15 复核，界面以授课当天版本为准。</p></div>
  <div class="card sources">
   <h3>WorkBuddy 官方产品帮助与开放平台资料</h3>
   <ol>
@@ -1843,7 +1846,7 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
   mapLink.appendChild(mapImage);mapPage.appendChild(mapLink);addPage('WorkBuddy 概念关系图',[mapPage],'relationship-map');
  }
  addPage('封面｜WorkBuddy 智能体实训课',[hero]);
- ['prep','materials','concepts','panel','knowledge-base','workbench','day2','clipflow','assignments','project-application','wb-management','cases','sources'].forEach(function(id){
+ ['prep','materials','concepts','panel','knowledge-base','project-application','wb-management','cases','day2','workbench','clipflow','assignments','sources'].forEach(function(id){
    if(id==='panel'){
     var ps=main.querySelector('#panel'),ph=ps&&Array.prototype.find.call(ps.children,function(n){return n.classList&&n.classList.contains('section-head');}),pf=main.querySelector('#panel-image');
     if(ps&&pf){emitTopic('1.4｜面板、任务、目录与权限','操作界面图｜开篇总览',[ph,pf],'panel-reference');}
