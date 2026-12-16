@@ -62,6 +62,7 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
     <a href="#workbench"><span class="toc-num">3.1</span><span>工作台</span></a>
     <a href="#day2"><span class="toc-num">3.2</span><span>Skill 查找与创建（09 单元补充）</span></a>
     <a href="#clipflow"><span class="toc-num">3.3</span><span>个人漫剧片段工作流与质检</span></a>
+    <div class="toc-sub" aria-label="3.3 漫剧流程单元内目录"><a href="#panda-flow"><span class="toc-num">3.3.1</span><span>熊猫短剧 1.2 × 小云雀一键流</span></a></div>
    </div>
    <div class="toc-group"><h3>二级｜作业、项目成果与资料</h3>
     <a href="#assignments"><span class="toc-num">4.1</span><span>第一天、第二天个人作业</span></a>
@@ -1550,6 +1551,79 @@ lark-cli auth status</code></pre></div>
    </tbody></table></div>
   </div>
  </div>
+ <div class="lab" id="panda-flow">
+  <div class="lab-head"><h3>12.1｜熊猫短剧 1.2 × 小云雀 · 一键流操作指南（课件版）</h3><p>喂剧本 → 定风格 → 资产清单 → 出资产图 → 执行包 → 出视频</p></div>
+  <div class="lab-body">
+   <p><b>一句话：</b>5 步，每步复制一段话给 WorkBuddy；出图、出视频都在对话里直接完成，不用打开小云雀界面。</p>
+   <h4>输出目录统一</h4>
+   <p>第 1 步就定好一个项目目录，例如 <code>~/Desktop/剧本/【项目名】/</code>。资产图、执行包、视频全存这个目录下面，后面每一步 WorkBuddy 会自动识别，不用重复说明。</p>
+   <h4>流程总览</h4>
+   <div class="scroll"><table><thead><tr><th>步骤</th><th>做什么</th><th>复制什么</th><th>交给谁</th><th>产出</th></tr></thead><tbody>
+    <tr><td>1</td><td>喂剧本 + 定风格</td><td>① 启动语</td><td>熊猫 1.2</td><td>ST 风格锁 / CL 光影 / NP 负面词包 + 输出目录</td></tr>
+    <tr><td>2</td><td>出资产清单</td><td>② 资产清单语</td><td>熊猫 1.2</td><td>资产总表（CH / SC / PR）+ 本次出图动作</td></tr>
+    <tr><td>3</td><td>出资产图</td><td>③ 出图语</td><td>WorkBuddy → 小云雀 CLI（Seedream 5.5）</td><td>出图提示词 + 定稿资产图</td></tr>
+    <tr><td>4</td><td>出执行包</td><td>④ 执行包语</td><td>熊猫 1.2</td><td>2.0 / 2.5 执行包</td></tr>
+    <tr><td>5</td><td>出视频</td><td>⑤ 出视频语</td><td>WorkBuddy → 小云雀 CLI（Seedance 2.0 Fast）</td><td>15 秒视频</td></tr>
+   </tbody></table></div>
+   <div class="callout good"><b>一键流：</b>同一条对话里按 1→5 顺序发话，不切窗口、不重开项目。唤醒词统一用“使用熊猫短剧1.2，……”，每一步都带 1.2。第 3、5 步由 WorkBuddy 在后台调小云雀 CLI 直接出图、出视频。</div>
+   <h4>平台可换（小云雀 / 即梦 / LibTV 都行）</h4>
+   <p><b>唤醒熊猫 Skill 不用说平台名：</b>“使用熊猫短剧1.2，……”就够了。平台名只在第 3、5 步真正出图、出视频时出现。</p>
+   <div class="scroll"><table><thead><tr><th>平台</th><th>能用的模型</th><th>怎么跑</th></tr></thead><tbody>
+    <tr><td>小云雀</td><td>Seedream 5.5 / Seedance 2.0 Fast / 2.5</td><td><b>WorkBuddy 已打通 CLI：</b>发一句话直接出图、出视频（本课件以它为例）。</td></tr>
+    <tr><td>即梦</td><td>Seedance 系列</td><td>未打通 CLI：手动复制提示词 + 上传参考图。</td></tr>
+    <tr><td>LibTV（哩布TV）</td><td>聚合 Seedance 2.5 / 可灵 / Vidu / Wan 等</td><td>未打通 CLI：画布式，手动复制提示词。</td></tr>
+   </tbody></table></div>
+   <h4>第 1 步 · 喂剧本 + 定风格</h4>
+   <div class="prompt"><span class="label">① 启动语｜复制到 WorkBuddy</span><button class="copy" type="button">复制</button>使用熊猫短剧1.2，根据下面的剧本建立资产库。
+项目：《【项目名】》｜画幅 16:9｜输出目录：【如 ~/Desktop/剧本/【项目名】/】
+先定风格：输出 ST 视觉风格锁定卡 + CL 色彩光影设计卡 + NP 防跑偏负面词包。
+风格倾向：【写你的风格，如：真人写实电影感，冷调，粗粝哑光皮肤，真实颗粒】
+剧本：【贴剧本正文或写文件路径】</div>
+   <p><b>确认项：</b>风格名 / 画幅 16:9 / 输出目录。ST / CL / NP 没定下来，不要往下走。后面所有图、执行包、视频都存这个输出目录。</p>
+   <h4>第 2 步 · 出资产清单</h4>
+   <div class="prompt"><span class="label">② 资产清单语｜复制到 WorkBuddy</span><button class="copy" type="button">复制</button>使用熊猫短剧1.2，按已确认的 ST/CL/NP 出资产总表。
+资产范围：角色 / 场景 / 道具。
+列出编号（CH / SC / PR）、叙事功能、外观关键词、状态、本次出图动作（新出 / 重出 / 复用）。</div>
+   <p><b>产出：</b>资产总表（角色 CH / 场景 SC / 道具 PR），含“本次出图动作”：已定稿的标复用、不重出；旧版四视图（无面部特写）标重出。</p>
+   <h4>第 3 步 · 出资产图（WorkBuddy 直接调小云雀出图）</h4>
+   <div class="prompt"><span class="label">③ 出图语｜复制到 WorkBuddy</span><button class="copy" type="button">复制</button>使用熊猫短剧1.2，按已确认的 ST/CL/NP 出资产总表和出图提示词，并用小云雀 Seedream 5.5 直接出图。
+资产范围：角色 / 场景 / 道具。
+角色资产图统一用横版四栏四视图：正面全身 + 侧面全身 + 背面全身 + 面部特写，缺一不可。
+参数：Seedream 5.5、16:9、1.5K，每个资产 1 张。</div>
+   <p>WorkBuddy 在后台出提示词 → 调小云雀 CLI（<code>pippit-tool-cli generate-image</code>）→ 图下载到输出目录。<b>不用打开小云雀界面，不用复制提示词。</b></p>
+   <div class="scroll"><table><thead><tr><th>参数</th><th>取值</th></tr></thead><tbody>
+    <tr><td>模型</td><td>Seedream 5.5</td></tr>
+    <tr><td>比例</td><td>16:9（CLI <code>--ratio 2</code>）</td></tr>
+    <tr><td>分辨率</td><td>1.5K</td></tr>
+    <tr><td>数量</td><td>每个资产 1 张</td></tr>
+    <tr><td>四视图</td><td>横版四栏：正面全身 / 侧面全身 / 背面全身 / <b>面部特写</b></td></tr>
+    <tr><td>已定稿资产</td><td>标“复用”，不重出</td></tr>
+   </tbody></table></div>
+   <h4>第 4 步 · 出执行包</h4>
+   <div class="prompt"><span class="label">④ 执行包语｜复制到 WorkBuddy</span><button class="copy" type="button">复制</button>使用熊猫短剧1.2，生成【2.0 或 2.5】执行包，【第X集】【第X段】。
+参数：Seedance【2.0 Fast / 2.5】、【15 秒 / 30 秒】、16:9、480p。</div>
+   <p>WorkBuddy 会自己读取输出目录里已有的资产图，生成执行包（投喂信息 + Part B 视频提示词 + 槽位映射 + 自检）。要 2.5 就把“2.0”换“2.5”、“15 秒”换“30 秒”。</p>
+   <h4>第 5 步 · 出视频（WorkBuddy 直接调小云雀出视频）</h4>
+   <div class="prompt"><span class="label">⑤ 出视频语｜复制到 WorkBuddy</span><button class="copy" type="button">复制</button>使用执行包，用小云雀 Seedance 2.0 Fast 直接出【第X集】【第X段】的视频。</div>
+   <p>WorkBuddy 自己读执行包和输出目录里的定稿图 → 调小云雀 CLI（<code>pippit-tool-cli generate-video</code>）→ mp4 下载到输出目录。<b>不用打开小云雀界面，不用上传参考图。</b></p>
+   <h4>参数确认卡（每步开跑前对一遍）</h4>
+   <div class="scroll"><table><thead><tr><th>项目</th><th>出图</th><th>视频 2.0</th><th>视频 2.5</th></tr></thead><tbody>
+    <tr><td>模型</td><td>Seedream 5.5</td><td>Seedance 2.0 Fast VIP</td><td>Seedance 2.5</td></tr>
+    <tr><td>比例</td><td>16:9</td><td>16:9</td><td>16:9</td></tr>
+    <tr><td>分辨率</td><td>1.5K</td><td>480p / 720p</td><td>按平台可选</td></tr>
+    <tr><td>时长</td><td>—</td><td>15 秒（4–15）</td><td>30 秒（4–30）</td></tr>
+    <tr><td>图片上限</td><td>—</td><td>≤9 张</td><td>≤30 张</td></tr>
+    <tr><td>纯净字数</td><td>—</td><td>≤5000</td><td>6000–8000</td></tr>
+    <tr><td>时间戳</td><td>—</td><td>不写，只用镜头序号</td><td>整数秒时间戳</td></tr>
+   </tbody></table></div>
+   <h4>三个必须问清楚的确认点</h4>
+   <ol class="steps">
+    <li><b>版本：</b>Seedance 2.0 还是 2.5（决定时长 15 / 30 秒、图数 9 / 30、字数 5000 / 8000）。</li>
+    <li><b>参数：</b>模型 / 分辨率 / 比例（出图 Seedream 5.5 + 1.5K + 16:9；视频 Fast + 480p + 16:9）。</li>
+    <li><b>槽位：</b>每张图对应哪个 <code>@图片N</code>（同一张图在不同段里可能位置不同，别照抄）。</li>
+   </ol>
+  </div>
+ </div>
 </section>
 
 <section class="section" id="assignments">
@@ -1792,6 +1866,9 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
   var closeBody=closePage.node.querySelector('.flip-page-content');
   if(closeBody)closeBody.innerHTML='<h3>知识库基础搭建小结</h3><p>本段介绍了知识库文件夹、Obsidian、目录与运行规则，以及工作画像、总览和索引的起步结构。</p><p>接下来进入“工作台”：把项目素材、任务清单和统计数据放进项目文件夹中的本地页面。</p>';
  }
+ // Move the new one-key guide to begin at page 47; its continuation pages follow in order.
+ var pandaFlowPages=pages.filter(function(x){return x.title.indexOf('熊猫短剧 1.2 × 小云雀')>=0;});
+ if(pandaFlowPages.length){pages=pages.filter(function(x){return pandaFlowPages.indexOf(x)<0;});pages.splice.apply(pages,[46,0].concat(pandaFlowPages));}
  var healthPage=pages.find(function(x){return x.node.id==='kb-health-check'||/第\s*15\s*步：运行一次知识库健康检查/.test(x.title+' '+(x.node.innerText||x.node.textContent||''));});if(healthPage)healthPage.node.id='kb-health-check';
  var note=document.createElement('div');note.className='flipbook-note';note.innerHTML='<b>翻页说明：</b>每个主题单独成页；内容较长时按步骤或表格行拆成同一主题下的续页，页码为阅读顺序；课程地图和三级目录在顶部菜单。';main.replaceChildren(note,book);
  var current=0,counter=document.getElementById('flip-count'),fill=document.getElementById('flip-progress-fill'),prev=document.getElementById('flip-prev'),next=document.getElementById('flip-next');
