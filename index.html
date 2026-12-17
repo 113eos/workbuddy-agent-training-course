@@ -1844,31 +1844,9 @@ document.querySelectorAll('.toc-menu a').forEach(function(link){
  var footer=main.querySelector('footer.foot');if(footer)emitTopic('课程资料','课件版本与适用说明',[footer]);
   // Remove only pages whose content area has no text, image, SVG, media, table or rule.
   pages=pages.filter(function(x){var body=x.node.querySelector('.flip-page-content');if(!body)return false;var text=(body.innerText||body.textContent||'').replace(/\s+/g,'').trim();var visual=body.querySelector('img,svg,canvas,video,iframe,table,hr');if(text||visual)return true;x.node.remove();return false;});
- // Keep P1–P30, replace P31–P93 with the Workbench manual, then resume at the Skill unit.
- var allGeneratedPages=pages.slice();
- var replacementWorkbench=pages.filter(function(x){return x.title.indexOf('工作台｜')===0;});
- var skillStart=pages.findIndex(function(x){return x.node.id==='day2';});
- if(replacementWorkbench.length&&skillStart>=0){
-  var laterUnits=pages.slice(skillStart);
-  var reorderedPages=pages.slice(0,30).concat(replacementWorkbench,laterUnits);
-  var visiblePageNodes=new Set(reorderedPages.map(function(x){return x.node;}));
-  allGeneratedPages.forEach(function(x){if(!visiblePageNodes.has(x.node))x.node.remove();});
-  pages=reorderedPages;
- }
- // Close the retained knowledge-base segment cleanly at P30 before the replacement Workbench section.
- if(pages.length>29){
-  var setupPage=pages[28];
-  setupPage.title='知识库基础搭建｜第 5 步：工作画像、总览和基础索引';
-  setupPage.node.setAttribute('aria-label',setupPage.title);
-  var closePage=pages[29];
-  closePage.title='知识库基础搭建｜本段小结';
-  closePage.node.setAttribute('aria-label',closePage.title);
-  var closeBody=closePage.node.querySelector('.flip-page-content');
-  if(closeBody)closeBody.innerHTML='<h3>知识库基础搭建小结</h3><p>本段介绍了知识库文件夹、Obsidian、目录与运行规则，以及工作画像、总览和索引的起步结构。</p><p>接下来进入“工作台”：把项目素材、任务清单和统计数据放进项目文件夹中的本地页面。</p>';
- }
- // Move the new one-key guide to begin at page 47; its continuation pages follow in order.
+ // Restore the full course flow and place the one-key guide after page 106.
  var pandaFlowPages=pages.filter(function(x){return x.title.indexOf('熊猫短剧 1.2 × 小云雀')>=0;});
- if(pandaFlowPages.length){pages=pages.filter(function(x){return pandaFlowPages.indexOf(x)<0;});pages.splice.apply(pages,[46,0].concat(pandaFlowPages));}
+ if(pandaFlowPages.length){pages=pages.filter(function(x){return pandaFlowPages.indexOf(x)<0;});pages.splice.apply(pages,[106,0].concat(pandaFlowPages));}
  var healthPage=pages.find(function(x){return x.node.id==='kb-health-check'||/第\s*15\s*步：运行一次知识库健康检查/.test(x.title+' '+(x.node.innerText||x.node.textContent||''));});if(healthPage)healthPage.node.id='kb-health-check';
  var note=document.createElement('div');note.className='flipbook-note';note.innerHTML='<b>翻页说明：</b>每个主题单独成页；内容较长时按步骤或表格行拆成同一主题下的续页，页码为阅读顺序；课程地图和三级目录在顶部菜单。';main.replaceChildren(note,book);
  var current=0,counter=document.getElementById('flip-count'),fill=document.getElementById('flip-progress-fill'),prev=document.getElementById('flip-prev'),next=document.getElementById('flip-next');
