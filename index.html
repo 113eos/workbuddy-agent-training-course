@@ -57,7 +57,7 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
  .section-head.module-head{padding:12px 13px}
  .section-head.module-head h2{font-size:24px}
  .section-head.module-head p{font-size:12px}
- .panel-reference img{max-height:none;width:calc(100% + 24px);max-width:none;margin-left:-12px}
+ .panel-reference{margin:0 -15px 8px!important;width:calc(100% + 30px)!important;padding:10px 12px!important}.panel-reference h3{margin-bottom:0!important}.panel-reference img{max-height:none;width:calc(100% + 24px);max-width:none;margin-left:-12px}
  .flip-controls{min-height:52px;height:52px;gap:6px;padding:5px 8px}
  .flip-controls button{flex:0 0 auto;white-space:nowrap;font-size:11px;padding:7px 8px}
  .flip-count{flex:1;white-space:nowrap;font-size:10px}
@@ -104,7 +104,7 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
  <div class="scroll"><table><thead><tr><th>课堂</th><th>学习内容</th><th>实操方法</th><th>学生产出</th></tr></thead><tbody>
   <tr><th>第 1 天上午</th><td>Agent、模型、任务、工具、专家、Skill、MCP、连接器等基础概念；WorkBuddy 面板、新建任务、工作区、分组和权限；按 Obsidian 原课件顺序启动知识库。</td><td>定位主要面板入口；新建个人练习任务、选择工作目录；先建本地知识库文件夹、用 Obsidian 打开、创建目录和运行规则，再进入第 5 步建立工作画像、总览与索引。</td><td>概念配对记录；WorkBuddy 入口清单；个人任务与目录；知识库基础目录、运行规则和经本人确认的工作画像初稿。</td></tr>
   <tr><th>拓展功能</th><td>资料库、助理、定时任务；飞书连接器与 CLI；专家、专家团协作、PPT 汇报和真实案例。</td><td>按需进入对应入口，核对授权范围、来源、输出内容与结果。</td><td>完成所选功能的检查记录和项目产物。</td></tr>
-  <tr><th>第 1 天下午</th><td>工作台定位、HTML 页面、项目文件夹、素材数据扫描、手动刷新和押镖案例。</td><td>按六步流程提出工作台需求、确认更新路线、生成文件、打开检查并完成一次素材刷新。</td><td>工作台 HTML、素材扫描脚本、数据文件与刷新入口；押镖案例统计说明。</td></tr>
+  <tr><th>第 1 天下午</th><td>工作台定位、HTML 页面、项目文件夹、素材数据扫描和手动刷新。</td><td>按六步流程提出工作台需求、确认更新路线、生成文件、打开检查并完成一次素材刷新。</td><td>工作台 HTML、素材扫描脚本、数据文件与刷新入口。</td></tr>
   <tr><th>第 2 天上午</th><td>Skill 查找、安装与试用；创建最小 Skill；通过素材复刻对白风格并多轮测试。</td><td>先判断需求并查找现成 Skill；没有合适的，再整理对白样本、创建双模式 Skill、测试并修订。</td><td>Skill 查找与试用记录；对白风格复刻 Skill、提示词和测试记录。</td></tr>
   <tr><th>第 2 天下午</th><td>小云雀视频流程、熊猫短剧 1.2 × 小云雀一键流演示与 Skill 封装；生成结果检查、版本和归档。</td><td>按视频工作流完成输入整理、Skill 检查、CLI 调用、结果质检和版本归档。</td><td>形成一次流程记录、结果文件、复核结论与 Skill 测试记录。</td></tr>
  </tbody></table></div>
@@ -138,15 +138,8 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
    <p><a href="练习资料包/README.md" target="_blank">打开资料包说明</a> · <a href="练习资料包/练习验收参考.md" target="_blank">查看验收参考</a> · <a href="WorkBuddy智能体实训课_学生课件与练习包.zip" download>下载网页课件与练习包 ZIP</a></p>
   </article>
  </div>
- <div class="scroll"><table><thead><tr><th>可直接打开的练习文件</th><th>用在哪项实操</th><th>下载 / 查看</th></tr></thead><tbody>
-  <tr><td>剧情练习稿、人物与场景设定</td><td>第一天制作资料卡；第二天设计 Skill 和片段任务</td><td><a href="练习资料包/课堂素材/剧情练习稿.md" target="_blank">剧情练习稿</a> · <a href="练习资料包/课堂素材/人物与场景设定.md" target="_blank">人物与场景设定</a></td></tr>
-  <tr><td>分镜连续性测试表</td><td>测试 Skill 的正常输入、缺陷输入和待确认边界</td><td><a href="练习资料包/课堂素材/分镜连续性测试.csv" target="_blank">打开 CSV</a></td></tr>
-  <tr><td>镜头工作台数据</td><td>生成 HTML 页面，检查字段映射、筛选和数据同步</td><td><a href="练习资料包/课堂素材/shots.csv" target="_blank">打开 shots.csv</a></td></tr>
-  <tr><td>素材盘点样例</td><td>练习只读巡检、缺字段与疑似重复检查</td><td><a href="练习资料包/课堂素材/素材盘点.csv" target="_blank">打开素材盘点 CSV</a></td></tr>
-  <tr><td>本地文件操作副本</td><td>复制后练习只读扫描、重命名预览与同名冲突检查</td><td><a href="练习资料包/课堂素材/待整理素材副本/README.md" target="_blank">打开素材副本说明</a></td></tr>
-  <tr><td>个人实操记录与 Skill 测试记录</td><td>逐项留下课堂证据，课后复跑</td><td><a href="练习资料包/个人记录模板/任务与成果记录.md" target="_blank">任务记录</a> · <a href="练习资料包/个人记录模板/Skill测试记录.md" target="_blank">Skill 测试记录</a></td></tr>
- </tbody></table></div>
- <div class="callout warn"><b>事实边界：</b>这些 CSV 中有些问题是表格练习记录，不代表本地文件夹里真的存在同名文件。扫描表格和扫描本地文件是两种任务；提示词和报告必须准确说明实际读取的对象。</div>
+ 
+ 
 </section>
 
 <section class="section" id="concepts">
@@ -226,19 +219,7 @@ ul.check{list-style:none;padding:0;margin:12px 0}ul.check li{padding:5px 0 5px 2
   <article class="card"><h3>执行后看哪里：状态与结果区</h3><p>对话中查看 Agent 的执行过程；侧边栏可切换正在执行的任务。任务结束后进入右侧结果区，按四个页签核查：<b>产物</b>看文档、表格、PPT、报告及引用来源；<b>网页</b>预览生成页面或应用；<b>文件夹</b>检查工作区文件；<b>变更</b>查看本次新增或修改了什么。失败、待确认和已完成未读等状态会在任务列表提示。完成任务后可继续在原任务上下文追问，也可重命名、置顶、移动分组或归档。</p><p class="tiny">归档用于从常用列表中收起但保留查阅；删除会移除任务，操作前确认是否仍需历史。依据 <a href="https://www.workbuddy.cn/docs/workbuddy/Results" target="_blank" rel="noopener">官方结果查看</a> 与 <a href="https://www.workbuddy.cn/docs/workbuddy/Task-Management" target="_blank" rel="noopener">官方任务管理</a>。</p></article>
  </div>
 
-<div class="lab">
-   <div class="lab-head"><h3>练习 1｜同一需求，选对模式再执行</h3><p>目标：知道什么情况应先讨论、先计划或直接执行。</p></div>
-   <div class="lab-body">
-    <div class="sample"><strong>练习素材情境（课堂虚构）：</strong>使用练习包中的《剧情练习稿》《人物与场景设定》和 6 条 shots.csv 镜头记录；原始文件只读，结果保存在个人练习目录。</div>
-    <ol class="steps">
-     <li>只想确认“分镜资料卡通常需要哪些字段”时，用“快速问答”，检查它是否回答了问题。</li>
-     <li>要同时处理多个文件、生成表格并保存文件时，用“自主工作”，明确工作目录、输入资料和输出位置。</li>
-     <li>查看运行过程和生成文件；检查是否引用了输入资料、是否标出未知项，以及原始文件是否保持不变。</li>
-     <li>打开结果区，核对是否改动了原始素材。若发现目标目录不对，停止并调整，不继续向错误位置写入。</li>
-    </ol>
-    <div class="outcome"><b>验收：</b>任务模式与风险相匹配；生成的资料卡可在磁盘或结果面板找到；原始文件仍可用。</div>
-   </div>
-  </div>
+
 </section>
 
 
@@ -1514,14 +1495,14 @@ lark-cli auth status</code></pre></div>
  <div class="grid2">
   <article class="card"><h3>3.1 两个概念（30 秒）</h3><p><b>工作台是什么：</b>放在项目文件夹里的一个页面，用来看素材、管任务、看数据统计。</p><p><b>落地格式：</b>HTML，一个 <code>.html</code> 文件。双击用浏览器打开，不用安装软件、不用启动服务。</p></article>
   <article class="card"><h3>3.2 六步做出来</h3><div class="flow"><span>提需求，先出方案</span><i>→</i><span>定更新方式</span><i>→</i><span>确认开做</span><i>→</i><span>看效果</span><i>→</i><span>打开方式</span><i>→</i><span>以后更新素材</span></div></article>
-  <article class="card"><h3>3.2.1 提需求，先出方案</h3><div class="prompt"><span class="label">可复制｜先出配色与布局方案</span><button class="copy" type="button">复制</button>帮我生成一个 工作台，主要用来放项目素材、任务清单、数据统计，@项目文件夹。你先给我出配色方案和布局模板，我满意了再往下做。</div><p><b>操作要点：</b>把 <code>@项目文件夹</code> 换成自己的素材文件夹。先看配色和布局方案，满意后再继续。工作台会放在这个项目文件夹下；本案例是在“押镖”文件夹里建 <code>工作台/</code> 子目录，让素材和看板放在一起。</p></article>
+  <article class="card"><h3>3.2.1 提需求，先出方案</h3><div class="prompt"><span class="label">可复制｜先出配色与布局方案</span><button class="copy" type="button">复制</button>帮我生成一个 工作台，主要用来放项目素材、任务清单、数据统计，@项目文件夹。你先给我出配色方案和布局模板，我满意了再往下做。</div><p><b>操作要点：</b>把 <code>@项目文件夹</code> 换成自己的素材文件夹。先看配色和布局方案，满意后再继续。工作台会放在这个项目文件夹下；可以在素材所在的项目文件夹下建立 <code>工作台/</code> 子目录，让素材和看板放在一起。</p></article>
   <article class="card"><h3>3.2.2 定更新方式</h3><div class="prompt"><span class="label">可复制｜确认素材变化后的更新方式</span><button class="copy" type="button">复制</button>我里面的东西变化了会自动更新吗？还是要我手动触发才更新？</div><p>确认后选择一种方式：<b>路线 A，手动刷新（推荐）</b>；或<b>路线 B，自动监听（需要配置）</b>。本案例选择路线 A。</p></article>
   <article class="card"><h3>3.2.3 确认开做</h3><div class="prompt"><span class="label">可复制｜选择手动刷新路线</span><button class="copy" type="button">复制</button>路线 A。</div><p>本案例在项目文件夹下生成 <code>工作台/</code> 子目录，包含以下文件：</p><div class="scroll"><table><thead><tr><th>文件</th><th>作用</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>工作台主页面，双击打开。</td></tr><tr><td><code>generate_data.py</code></td><td>扫描项目素材并生成数据的脚本。</td></tr><tr><td><code>data.js</code></td><td>扫描后自动生成的数据文件。</td></tr><tr><td><code>刷新素材.command</code></td><td>手动刷新素材数据的入口。</td></tr></tbody></table></div></article>
   <article class="card"><h3>3.2.4 看一眼效果</h3><p>双击 <code>index.html</code>，检查图片、统计数据和中文是否正常显示。</p></article>
   <article class="card"><h3>3.2.5 打开方式</h3><p>双击 <code>index.html</code>，用浏览器打开工作台。需要桌面快捷方式时，发送下面这句话：</p><div class="prompt"><span class="label">可复制｜创建桌面快捷方式</span><button class="copy" type="button">复制</button>帮我在桌面放个快捷方式，双击就能打开这个工作台。</div></article>
   <article class="card"><h3>3.2.6 以后更新素材</h3><ol class="steps"><li>把新图、新稿等素材放进项目文件夹。</li><li>双击 <code>刷新素材.command</code>，重新扫描并生成数据。</li><li>回到浏览器按 <code>⌘R</code> 刷新页面；Windows 按 <code>Ctrl+R</code>。</li></ol><div class="callout"><b>Windows：</b>把刷新脚本和快捷方式分别改为 <code>刷新素材.bat</code>、<code>打开工作台.bat</code>；先安装 Python，并勾选 <code>Add to PATH</code>。</div></article>
   <article class="card"><h3>3.3 提示词速查</h3><ol class="steps"><li><code>帮我生成一个 工作台，主要用来放项目素材、任务清单、数据统计，@项目文件夹。你先给我出配色方案和布局模板，我满意了再往下做。</code></li><li><code>我里面的东西变化了会自动更新吗？还是要我手动触发才更新？</code></li><li><code>路线 A。</code></li><li><code>帮我在桌面放个快捷方式，双击就能打开这个工作台。</code></li></ol></article>
-  <article class="card"><h3>3.4 案例：押镖《封神氪金路》</h3><p>项目包含 <b>118 张图、57 条分镜提示词、9 个视频、4 份剧本</b>。工作台扫描文件夹后，统计出 <b>223 项素材、22 个角色、8 个场景、12 集</b>；这些数字由脚本扫描计算，不需要手动填写。</p><p>配色采用“墨青鎏金”，取自主角苏斩月的墨青劲装和铜扣。</p></article>
+  
  </div>
 </section>
 
